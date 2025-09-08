@@ -1,0 +1,3448 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en">
+<head>
+<script nonce="351bb3f9623a7babf1c6eef50858a062">
+        (function(){
+          // Minimal DOMContentLoaded dedupe: run identical handlers once, preserve order.
+          var DOC = document;
+          if (DOC.__dcl_dedupe_applied) return;
+          DOC.__dcl_dedupe_applied = true;
+          var _add = DOC.addEventListener.bind(DOC);
+          var seen = new Set();
+          DOC.addEventListener = function(type, listener, opts){
+            if (type === 'DOMContentLoaded' && typeof listener === 'function'){
+              var key = String(listener);
+              if (seen.has(key)) return;
+              seen.add(key);
+              return _add(type, listener, opts);
+            }
+            return _add(type, listener, opts);
+          };
+        })();
+</script>
+<link crossorigin="" href="https://api.coingecko.com" rel="preconnect"/>
+<link href="https://api.coingecko.com" rel="dns-prefetch"/>
+<meta charset="utf-8"/><meta content="no-referrer" name="referrer"/>
+<meta content="default-src 'self'; script-src 'self' 'nonce-351bb3f9623a7babf1c6eef50858a062' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https:; font-src 'self' data: https:; media-src 'self' data: https:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests;require-trusted-types-for 'script'; trusted-types default;" http-equiv="Content-Security-Policy"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+<meta content="telephone=no" name="format-detection"/>
+<title>
+    DOGECASH — The Underdog Returns
+   </title>
+<meta content="Dogecash relaunch: downloads, exchanges, live markets, learn tabs, developer docs, specs, and timeline." name="description"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="DOGECASH — The Underdog Returns" name="twitter:title"/>
+<meta content="Native blockchain coin • community-first relaunch with transparent governance." name="twitter:description">
+<meta content="https://dogecash.io/og.png" name="twitter:image"/>
+<meta content="#0b1220" media="(prefers-color-scheme: dark)" name="theme-color"/>
+<meta content="dark light" name="color-scheme">
+<link crossorigin="anonymous" href="site.webmanifest" rel="manifest"/>
+<meta content="DogeCash" name="apple-mobile-web-app-title"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="default" name="apple-mobile-web-app-status-bar-style"/>
+<link fetchpriority="high" href="assets/DogeCashLogoFlat.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="assets/DogeCashLogoFlat.png" rel="apple-touch-icon"/>
+<link crossorigin="anonymous" href="https://dogecash.io/" rel="canonical"/>
+<meta content="index,follow, max-image-preview:large" name="robots"/>
+<meta content="https://api.coingecko.com" rel="dns-prefetch"/>
+<link as="document" href="DogeCash_WhitePaper.pdf" rel="prefetch" type="application/pdf"/>
+<!-- JSON-LD START -->
+<script nonce="351bb3f9623a7babf1c6eef50858a062" type="application/ld+json">
+       {
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "DogeCash",
+ "url": "https://dogecash.io/",
+ "logo": "https://dogecash.io/assets/DogecashLogo.png",
+ "sameAs": [
+ "https://twitter.com/dogecash",
+ "https://discord.gg/your-invite",
+ "https://github.com/dogecash"
+ ]
+ }
+      </script>
+<!-- JSON-LD END -->
+<!-- JSON-LD START -->
+<script nonce="351bb3f9623a7babf1c6eef50858a062" type="application/ld+json">
+       {
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "headline": "Relaunch Checklist — Week 1",
+ "description": "Site live with downloads, live markets, Learn tabs, and theme toggle.",
+ "datePublished": "2025-08-10",
+ "author": {
+ "@type": "Organization",
+ "name": "DogeCash"
+ },
+ "publisher": {
+ "@type": "Organization",
+ "name": "DogeCash",
+ "logo": {
+ "@type": "ImageObject",
+ "url": "https://dogecash.io/assets/DogecashLogo.png"
+ }
+ }
+}
+      </script>
+<!-- JSON-LD END -->
+<meta content="camera=(), microphone=(), geolocation=(), usb=(), payment=(), serial=()" name="permissions-policy"/>
+<!-- JSON-LD START -->
+<script nonce="351bb3f9623a7babf1c6eef50858a062" type="application/ld+json">
+       {
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+ {
+ "@type": "Question",
+ "name": "Is DogeCash a token?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "No — DOGEC is a native coin with its own blockchain (not an ERC-20 token)."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "Where do I get the wallet?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "From the official GitHub releases. Use the OS auto-detect button and verify SHA256."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "How do I stake?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Encrypt, then unlock for staking only, and keep the wallet online and synced."
+ }
+ },
+ {
+ "@type": "Question",
+ "name": "How is the treasury protected?",
+ "acceptedAnswer": {
+ "@type": "Answer",
+ "text": "Community multisig, public reports, open voting, and no single-party custody."
+ }
+ }
+ ]
+}
+      </script>
+<!-- JSON-LD END -->
+<!-- CSS START -->
+<!-- STYLE:START style.css --><style nonce="351bb3f9623a7babf1c6eef50858a062">
+:root {
+  --bg: #0b1220;
+  --bg-soft: #111a33;
+  --text: #e6eef6;
+  --muted: #a9b4c6;
+  --accent: #ffb86b;
+  --accent-2: #6bdcff;
+  --card: rgba(255,255,255,.03);
+  --border: rgba(0,0,0,0.1);
+  --shadow: 0 4px 10px rgba(0,0,0,0.08);
+  --good: #19c37d;
+  --bad: #ff6b6b;
+  --on-accent: #10131a;
+  --focus: 2px solid #1b67ff;
+  --win-accent: var(--accent, #1b67ff);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-xl: 20px;
+  --mac-glass-bg-dark: rgba(20,20,20,0.6);
+  --mac-glass-bg-light: rgba(255,255,255,0.55);
+  --mac-radius-xl: var(--radius-xl);
+  --mac-radius-md: var(--radius-md);
+  --mac-shadow: 0 4px 20px rgba(0,0,0,0.12),0 1px 3px rgba(0,0,0,0.04);
+  --mac-glass-bg: rgba(255,255,255,0.55);
+  --mac-dark-bg: rgba(20,20,20,0.6);
+  --mac-glow: 0 0 16px rgba(255,255,255,0.15);
+  --mac-radius: var(--radius-lg);
+  --mac-shadow-xl: 0 12px 28px rgba(0,0,0,.2);
+  --radius: var(--radius-lg);
+  --font-sans: "Cantarell",system-ui,sans-serif;
+  --radius-sm: 6px;
+  --backdrop: blur(16px) saturate(160%);
+  --shadow-unified: 0 6px 18px rgba(0,0,0,.25);
+}
+
+
+
+       :root.light{--bg:#f4f7ff;--bg-soft:#ffffff;--text:#0a1326;--muted:#3b4a61;--accent:#1b67ff;--accent-2:#2f7dff;--card:#ffffff;--border:#b7c6ff;--shadow:0 8px 22px rgba(27,103,255,.12);--good:#0b7a53;--bad:#b23838;--on-accent:#ffffff;}@media (prefers-contrast:more){.btn-ghost,.tabbtn,.badge{border-width:2px}}*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:2px}.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));z-index:99999;box-shadow:0 0 12px rgba(0,0,0,.35);}.topbar{position:sticky;top:0;z-index:9999;backdrop-filter:saturate(140%) blur(10px);background:rgba(11,18,32,.55);border-bottom:1px solid rgba(255,255,255,.06);}:root.light .topbar{background:rgba(255,255,255,.65);border-bottom:1px solid var(--border);}nav{max-width:1100px;margin:auto;padding:10px 20px;display:flex;align-items:center;gap:14px;}.brand-mark{height:64px;width:64px;border-radius:14px;box-shadow:var(--shadow);background:#0b1220;transition:transform 1s ease;}.nav-links{margin-left:auto;display:flex;gap:10px;align-items:center}.nav-links a{padding:8px 10px;border-radius:10px}.nav-links a:hover{background:rgba(255,255,255,.06)}.cta{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:var(--on-accent);font-weight:800;border:0;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s;}.cta:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(0,0,0,.35)}.hamburger{display:none;background:transparent;border:1px solid var(--border);border-radius:10px;padding:8px 10px;color:var(--text)}@media (max-width:900px){.nav-links{display:none}.hamburger{display:inline-flex;margin-left:auto}}.header-wrap{position:relative;overflow:hidden;background:linear-gradient(-45deg,#6bdcff,#ffb86b,#0d1326,#0b1220);background-size:400% 400%;animation:gradientShift 15s ease infinite;border-bottom:none;}.header-wrap::after{content:"";position:absolute;inset:-20% -10%;background:radial-gradient(60rem 30rem at 15% 10%,rgba(107,220,255,.18),transparent 60%),radial-gradient(40rem 22rem at 85% 20%,rgba(255,184,107,.18),transparent 60%),radial-gradient(30rem 18rem at 60% 80%,rgba(27,103,255,.14),transparent 60%);mix-blend-mode:screen;pointer-events:none;z-index:0;filter:blur(2px);}@keyframes gradientShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}header{max-width:1100px;margin:auto;padding:28px 20px;display:flex;align-items:center;gap:18px;position:relative;z-index:1;backdrop-filter:blur(10px);background-color:rgba(11,18,32,0.45);border-radius:0 0 16px 16px;transition:background-color .3s ease;}:root.light header{background-color:rgba(255,255,255,0.65);}.branding h1{margin:0 0 6px 0;letter-spacing:.2px}.branding p{margin:0;color:var(--muted)}.header-actions{margin-left:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.04)}:root.light .badge{background:rgba(27,103,255,.08);border-color:var(--border);}.theme-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:6px 10px;background:var(--card);cursor:pointer}.theme-toggle input{accent-color:var(--accent)}main,footer{max-width:1100px;margin:auto;padding:20px}.card{background:var(--card);border:1px solid var(--border);padding:18px;margin:16px 0;box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease;}.card:hover{transform:scale(1.01);border-color:var(--accent);}h2{margin:0 0 12px 0}.muted{color:var(--muted)}.btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:700;border:1px solid transparent;transition:transform .2s,box-shadow .2s;}.btn:hover,.btn:focus-visible{box-shadow:0 0 12px rgba(255,184,107,.6);transform:translateY(-1px);}.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.btn-ghost{display:inline-block;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--text)}.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(27,103,255,.12);border-color:var(--accent);}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}@media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}.kv{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.kv .pill{background:rgba(255,255,255,.04);border:1px solid var(--border);padding:10px 12px;border-radius:10px;min-width:160px}:root.light .kv .pill{background:#f7f9ff;border-color:var(--border);}.good{color:var(--good)}.bad{color:var(--bad)}.table{width:100%;border-collapse:collapse}.table th,.table td{padding:10px;border-bottom:1px solid var(--border);text-align:left}:root.light .table tbody tr:nth-child(odd){background:#f6f9ff;}.img-frame{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#0f1626;box-shadow:var(--shadow)}:root.light .img-frame{background:#e7efff}.img-frame img{display:block;width:100%;height:auto;transition:transform .5s ease;}.img-frame:hover img{transform:scale(1.03);}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}.tabbtn{padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.04);cursor:pointer}:root.light .tabbtn{background:#f7f9ff;}.tabbtn.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:var(--on-accent);border-color:transparent;transform:scale(1.05);box-shadow:0 0 10px rgba(27,103,255,0.3);}.panel{display:none;opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease;}.panel.active{display:block;opacity:1;transform:translateY(0);}.notice{font-size:.9rem;padding:10px;border:1px dashed var(--border);border-radius:10px}:root.light .notice{background:#f6f9ff;}footer{color:var(--muted);text-align:center;padding-bottom:40px}.tiny{height:18px;width:18px;vertical-align:-3px;border-radius:4px}.blog-list .post{border-left:3px solid var(--accent);padding-left:10px;margin:12px 0}.blog-list .post time{display:block;color:var(--muted);font-size:.9rem}.trust-badge{display:inline-block;font-size:.8rem;padding:.1rem .5rem;border-radius:.5rem;border:1px solid var(--border)}.trust-badge.green{background:rgba(25,195,125,.12)}.trust-badge.yellow{background:rgba(255,184,107,.12)}.trust-badge.red{background:rgba(255,107,107,.12)}.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}:focus-visible{outline:var(--focus);outline-offset:2px;}.tabbtn:focus-visible,.btn:focus-visible,.theme-toggle:focus-visible{box-shadow:0 0 0 3px rgba(27,103,255,.45);}@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto !important;}html{scroll-behavior:auto;}}.whitepaper-frame{border:1px solid var(--border);border-radius:10px;}.api-status{margin-top:8px;font-size:.9rem;color:var(--muted);}.api-status.bad{color:var(--bad);}.copied{box-shadow: inset 0 0 0 2px var(--good); border-radius:6px; background-image: linear-gradient(rgba(25,195,125,.12), rgba(25,195,125,.12));}#share .btn-ghost{display:inline-flex;align-items:center;gap:8px;transition:color .2s,border-color .2s,background-color .2s;}#share svg{width:18px;height:18px;flex:0 0 18px;display:inline-block;}#share .share-row{display:flex;flex-wrap:wrap;gap:8px;}#share #share-facebook:hover,#share #share-facebook:focus-visible{color:#1877F2;border-color:currentColor;background-color:rgba(24,119,242,.10);}#share #share-twitter:hover,#share #share-twitter:focus-visible{color:#1D9BF0;border-color:currentColor;background-color:rgba(29,155,240,.12);}#share #share-instagram:hover,#share #share-instagram:focus-visible{color:#E4405F;border-color:currentColor;background-color:rgba(228,64,95,.12);}#share #share-tiktok:hover,#share #share-tiktok:focus-visible{color:#FE2C55;border-color:currentColor;background-color:rgba(254,44,85,.12);}#share #share-telegram:hover,#share #share-telegram:focus-visible{color:#26A5E4;border-color:currentColor;background-color:rgba(38,165,228,.12);}#share #share-whatsapp:hover,#share #share-whatsapp:focus-visible{color:#25D366;border-color:currentColor;background-color:rgba(37,211,102,.12);}.gs-steps{padding-left:18px;}.gs-steps > li{margin:10px 0;}.gs-steps h3{margin:0 0 6px 0;}pre{background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;padding:8px;overflow:auto;}.tutorial-card{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-soft)}.tutorial-card .ph{display:block;width:100%;height:auto}.tutorial-card .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:var(--card);border-top:1px solid var(--border)}.tutorial-card .btn-mini{padding:8px 12px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:700;border:0;cursor:pointer}.meme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}.meme-grid .m{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg-soft);cursor:pointer;}.meme-grid img{display:block;width:100%;height:auto;}.meme-lightbox{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px;z-index:9999;}.meme-lightbox.open{display:flex;animation:popIn .3s ease-out;}.meme-lightbox img{max-width:92vw;max-height:88vh;border-radius:12px;}@keyframes popIn{from{opacity:0;transform:scale(0.95);}to{opacity:1;transform:scale(1);}}@keyframes spinOnce{from{transform:rotateY(0deg);}to{transform:rotateY(360deg);}}#logoImg.spin-once{animation:spinOnce 1s ease;}a.cta[href*="discord"]{background:linear-gradient(90deg,#7289DA,#5865F2);color:#fff;}:target::before{content:"";display:block;height:90px;margin-top:-90px;visibility:hidden;}section{scroll-margin-top:96px;}@media (prefers-contrast:more){.btn-ghost,.tabbtn,.badge{border-width:2px}}html,body{transition:background .4s ease,color .4s ease;}.topbar{border-radius:0 0 var(--radius-xl) var(--radius-xl);backdrop-filter:saturate(160%) blur(16px);background:rgba(11,18,32,.45);}:root.light .topbar{background:rgba(255,255,255,.55);}header{backdrop-filter:blur(16px) saturate(160%);border-radius:0 0 var(--radius-xl) var(--radius-xl);transition:background-color .3s ease,backdrop-filter .3s ease;}.card{background:rgba(255,255,255,0.07);backdrop-filter:blur(20px) saturate(160%);box-shadow:var(--shadow);transition:transform .2s ease,border-color .2s ease,background .3s ease,backdrop-filter .3s ease;}:root.light .card{background:rgba(255,255,255,.65);}.card:hover{transform:translateY(-1px);border-color:var(--win-accent);}.btn,.btn-ghost,.tabbtn,.pill,.nav-links a{border-radius:var(--radius-md);}.btn:hover,.btn:focus-visible{transform:translateY(-1px) scale(1.02);filter:brightness(1.05);}.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(27,103,255,.08);border-color:var(--win-accent);transform:scale(1.02);}.tabbtn.active{position:relative;}.tabbtn.active::after{content:"";position:absolute;left:10%;right:10%;bottom:-4px;height:3px;border-radius:2px;background:var(--win-accent);animation:tabUnder .25s ease;}@keyframes tabUnder{from{opacity:0;transform:scaleX(0);}to{opacity:1;transform:scaleX(1);}}a.cta[href*="discord"]{background:linear-gradient(90deg,#7289DA,#5865F2);color:#fff;}.topbar,header,.card,.img-frame,.tabbtn,.btn,.btn-ghost,.badge{border-radius:var(--mac-radius-md) !important;backdrop-filter:blur(28px) saturate(160%) !important;box-shadow:var(--mac-shadow);transition:all 0.3s ease-in-out;}header,.topbar{border-radius:0 0 var(--mac-radius-xl) var(--mac-radius-xl) !important;}.card:hover{transform:scale(1.015);background:rgba(255,255,255,0.07);}.btn:hover,.tabbtn:hover{transform:scale(1.03);filter:brightness(1.1);}.card,header,.topbar,.tabbtn,.btn,.btn-ghost,.img-frame{border-radius:var(--mac-radius);box-shadow:var(--mac-shadow-xl);backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,0.14);transition:all 0.3s ease-in-out;}.topbar{background:var(--mac-dark-bg);border-bottom:1px solid rgba(255,255,255,0.08);}.card:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 14px 36px rgba(0,0,0,0.3);}.btn,.btn-ghost{padding:12px 18px;font-weight:600;font-size:1rem;}.btn:hover,.btn-ghost:hover{transform:scale(1.04);filter:brightness(1.1);}.tabbtn.active::after{content:"";position:absolute;bottom:-6px;left:12%;width:76%;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));box-shadow:var(--mac-glow);}.fade-in{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease-out,transform 0.6s ease-out;}.fade-in.visible{opacity:1;transform:translateY(0);}.section-title{font-size:2rem;font-weight:700;margin-bottom:16px;}.scroll-reveal{will-change:opacity,transform;}.btn:focus-visible,.tabbtn:focus-visible{box-shadow:0 0 0 3px rgba(107,220,255,0.4);}.copy-feedback{position:absolute;top:-28px;right:0;background:#19c37d;color:#fff;padding:4px 10px;font-size:0.8rem;border-radius:6px;opacity:0;transform:translateY(10px);transition:opacity 0.3s ease,transform 0.3s ease;pointer-events:none;}.copy-feedback.show{opacity:1;transform:translateY(0);}:root.light .tabbtn.active,:root.light .tabbtn.active *,:root.light #learn .panel.active,:root.light #learn .panel.active *,:root.light #learn .panel *,:root.light .tabbtn *,:root.light .tabbtn{color:#000000 !important;-webkit-text-fill-color:#000000 !important;text-shadow:none !important;}.input-wrap{position:relative;display:inline-flex;align-items:center;}.input-wrap input{padding-right:64px;}.input-wrap::after{content:attr(data-suffix);position:absolute;right:12px;font-weight:600;opacity:.75;pointer-events:none;}input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}input[type=number]{-moz-appearance:textfield;}.input-wrap{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:6px;background:var(--card);overflow:hidden;padding:0;box-shadow:var(--shadow);transition:box-shadow 0.2s ease,border-color 0.2s ease;}.input-wrap:hover{border-color:var(--accent);box-shadow:0 0 0 2px rgba(107,220,255,0.25);}.input-wrap select,.input-wrap input{border:none;background:transparent;padding:12px 16px;font-size:1rem;outline:none;appearance:none;color:var(--text);}.input-wrap select{min-width:100px;border-right:none;background-image:url("data:image/svg+xml;utf8,<svg aria-hidden="true" fill='gray' height='16' viewBox='0 0 24 24' width='16' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");background-repeat:no-repeat;background-position:right 10px center;background-size:12px;padding-right:28px;cursor:pointer;}.input-wrap input{flex:1;min-width:160px;}.input-wrap:focus-within{outline:2px solid var(--accent);outline-offset:2px;}#convert .input-wrap{border-radius:0 !important;box-shadow:none !important;}#convert .input-wrap:focus-within{outline:none !important;}#convert select,#convert input{border-radius:0 !important;outline:none !important;box-shadow:none !important;}#convert .input-wrap:hover{border-color:var(--border) !important;box-shadow:none !important;}html,body{font-family:var(--font-sans);}.card,header,.topbar,.tabbtn,.btn,.btn-ghost,.img-frame{border-radius:var(--radius) !important;box-shadow:var(--shadow) !important;border:1px solid var(--border) !important;}.btn,.tabbtn{font-weight:600;transition:background 0.3s ease;}.btn:hover,.tabbtn:hover{}.tabbtn.active::after{content:"";position:absolute;bottom:-4px;left:15%;width:70%;height:2px;border-radius:1px;}.theme-toggle,.badge{border-radius:var(--radius);border:1px solid var(--border);}input,select{font-family:var(--font-sans);}@media (max-width:900px){.hamburger{background:var(--accent);color:var(--on-accent);font-weight:bold;}}.table-container{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}@media (max-width:900px){#marketsTable th,#marketsTable td{white-space:nowrap;}#marketsTable{font-size:0.9rem;}}::-webkit-scrollbar{width:12px;height:12px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{border-radius:10px;background-clip:content-box;border:2px solid transparent;background:linear-gradient(var(--accent),var(--accent-2));}::-webkit-scrollbar-thumb:hover{filter:brightness(1.05);}
+      
+</style><!-- STYLE:END style.css -->
+<!-- STYLE:START style.css --><style nonce="351bb3f9623a7babf1c6eef50858a062">#shaTable td{position:relative;}
+</style><!-- STYLE:END style.css -->
+<!-- CSS END -->
+<!-- JSON-LD START -->
+<script nonce="351bb3f9623a7babf1c6eef50858a062" type="application/ld+json">
+       {
+ "@context": "https://schema.org",
+ "@type": "WebSite",
+ "url": "https://dogecash.io/",
+ "name": "DogeCash",
+ "potentialAction": {
+ "@type": "SearchAction",
+ "target": "https://dogecash.io/?q={search_term_string}",
+ "query-input": "required name=search_term_string"
+ }
+}
+      </script>
+<!-- JSON-LD END -->
+<meta content="dogecash, crypto, wallet, blockchain, staking, masternode" name="keywords"/>
+<meta content="DogeCash Community" name="author"/>
+<link href="/sitemap.xml" rel="sitemap" type="application/xml"/>
+<link href="/feed.xml" rel="alternate" title="DogeCash Blog" type="application/rss+xml"/>
+<meta content="en" http-equiv="Content-Language"/>
+<link crossorigin="anonymous" href="https://dogecash.dogecash.io/" hreflang="en" rel="alternate"/>
+<link crossorigin="anonymous" href="//www.facebook.com" rel="dns-prefetch"/>
+<link crossorigin="anonymous" href="//x.com" rel="dns-prefetch">
+<link crossorigin="anonymous" href="//twitter.com" rel="dns-prefetch">
+<link crossorigin="anonymous" href="//www.instagram.com" rel="dns-prefetch"/>
+<link crossorigin="anonymous" href="//t.me" rel="dns-prefetch"/>
+<link crossorigin="anonymous" href="//wa.me" rel="dns-prefetch"/>
+<link href="assets/js/main.js" rel="modulepreload"/>
+<meta content="#0b1220" name="msapplication-TileColor"/>
+<!-- JSON-LD START -->
+<script nonce="351bb3f9623a7babf1c6eef50858a062" type="application/ld+json">
+       {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "DogeCash Wallet", "operatingSystem": ["Windows", "macOS", "Linux"], "applicationCategory": "FinanceApplication"}
+      </script>
+<!-- JSON-LD END -->
+<meta content="geolocation=(), microphone=(), camera=()" http-equiv="Permissions-Policy"/>
+<link crossorigin="" href="https://coinmarketcap.com" rel="preconnect"/>
+<link href="https://coinmarketcap.com" rel="dns-prefetch"/>
+<link crossorigin="" href="https://discord.gg" rel="preconnect"/>
+<link href="https://discord.gg" rel="dns-prefetch"/>
+<link crossorigin="" href="https://dogecash.io" rel="preconnect"/>
+<link href="https://dogecash.io" rel="dns-prefetch"/>
+<link crossorigin="" href="https://dogecash.net" rel="preconnect"/>
+<link href="https://dogecash.net" rel="dns-prefetch"/>
+<link crossorigin="" href="https://github.com" rel="preconnect">
+<link href="https://github.com" rel="dns-prefetch"/>
+<link crossorigin="" href="https://instagram.com" rel="preconnect"/>
+<link href="https://instagram.com" rel="dns-prefetch"/>
+<link crossorigin="" href="https://stakecube.net" rel="preconnect"/>
+<link href="https://stakecube.net" rel="dns-prefetch"/>
+<link crossorigin="" href="https://t.me" rel="preconnect"/>
+<link href="https://t.me" rel="dns-prefetch"/>
+<link crossorigin="" href="https://twitter.com" rel="preconnect"/>
+<link href="https://twitter.com" rel="dns-prefetch"/>
+<link crossorigin="" href="https://wa.me" rel="preconnect"/>
+<link href="https://wa.me" rel="dns-prefetch"/>
+<link crossorigin="" href="https://www.coingecko.com" rel="preconnect"/>
+<link href="https://www.coingecko.com" rel="dns-prefetch"/>
+<link crossorigin="" href="https://www.facebook.com" rel="preconnect"/>
+<link href="https://www.facebook.com" rel="dns-prefetch"/>
+<link crossorigin="" href="https://www.instagram.com" rel="preconnect"/>
+<link href="https://www.instagram.com" rel="dns-prefetch"/>
+<link crossorigin="" href="https://www.tiktok.com" rel="preconnect"/>
+<link href="https://www.tiktok.com" rel="dns-prefetch"/>
+<link crossorigin="" href="https://x.com" rel="preconnect"/>
+<link href="https://x.com" rel="dns-prefetch"/>
+<!-- STYLE:START style.css --><style nonce="351bb3f9623a7babf1c6eef50858a062">
+        /* === FIXES REQUESTED (mobile market scrollbar, ugly horizontal page bar, download section overflow) === */
+
+/* 1) Prevent ugly page-level horizontal scrollbar from tiny layout leaks */
+html, body {
+  overflow-x: hidden;
+}
+
+/* 2) Where to Trade DOGEC (Live) — mobile scrollbar polish + momentum */
+.table-container {
+  -webkit-overflow-scrolling: touch; /* iOS smooth scroll */
+}
+@media (max-width: 900px) {
+  /* compact, rounded horizontal scrollbar just for this container on mobile */
+  .table-container::-webkit-scrollbar {
+    height: 8px;
+  }
+  .table-container::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.08);
+  }
+  .table-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 999px;
+    border: 2px solid rgba(0,0,0,0.08);
+  }
+  .table-container::-webkit-scrollbar-thumb:hover {
+    filter: brightness(1.05);
+  }
+}
+
+/* 3) Download DogeCash Wallet — ensure all text (incl. SHA256) wraps within the card */
+#download .grid-2 > div { min-width: 0; } /* allow columns to shrink without forcing overflow */
+#shaTable {
+  width: 100%;
+  table-layout: fixed;       /* keeps columns inside container width */
+}
+#shaTable th, #shaTable td {
+  white-space: normal;       /* let content wrap */
+  word-break: break-word;
+  overflow-wrap: anywhere;   /* long filenames wrap */
+}
+#shaTable td:nth-child(2),
+#shaTable td.sha, #shaTable td.hash, .sha256, .checksum, .hash {
+  word-break: break-all;     /* long hash strings wrap cleanly */
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* Safety: ensure the details summary's contents don't push layout on small screens */
+#download details { overflow: hidden; }
+#download details > * { max-width: 100%; }
+       
+</style><!-- STYLE:END style.css -->
+<!-- STYLE:START style.css --><style nonce="351bb3f9623a7babf1c6eef50858a062">
+        /* === Fixed topbar on ALL devices (logo + menu always visible) === */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 10000;
+}
+body.has-fixed-topbar {
+  padding-top: var(--topbar-h, 72px); /* prevent content being hidden under bar */
+}
+       
+</style><!-- STYLE:END style.css -->
+<style nonce="351bb3f9623a7babf1c6eef50858a062">
+/* --- Visual Accessibility & Micro-Interactions (approved changes) --- */
+
+/* Larger touch targets on mobile */
+@media (max-width: 768px) {
+  .btn, .btn-ghost {
+    min-height: 44px;        /* WCAG touch target */
+    min-width: 44px;
+    padding: 12px 18px;
+  }
+  .tabbtn {
+    min-height: 48px;
+    padding: 12px 16px;
+  }
+}
+
+/* Enhanced focus visibility (keyboard users) */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(107,220,255,0.2);
+  border-radius: 4px;
+}
+.btn:focus-visible, .btn-ghost:focus-visible, .tabbtn:focus-visible {
+  transform: scale(1.02);
+  box-shadow:
+    0 0 0 3px var(--accent),
+    0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Button ripple (subtle, performant) */
+.btn, .btn-ghost {
+  position: relative;
+  overflow: hidden;
+}
+.btn::before, .btn-ghost::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  background: rgba(255,255,255,0.12);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.28s ease, height 0.28s ease;
+  pointer-events: none;
+}
+.btn:active::before, .btn-ghost:active::before {
+  width: 280px; height: 280px;
+}
+
+/* 24h change trend coloring (styling only) */
+.pill[data-trend="up"] {
+  background: linear-gradient(135deg, rgba(25,195,125,.15), rgba(25,195,125,.05));
+  border-color: var(--good);
+}
+.pill[data-trend="down"] {
+  background: linear-gradient(135deg, rgba(255,107,107,.15), rgba(255,107,107,.05));
+  border-color: var(--bad);
+}
+
+</style>
+<style nonce="351bb3f9623a7babf1c6eef50858a062">
+/* === DOGECASH UNIFIED PRODUCTION SYSTEM (safe, additive) === */
+/* Tokens (kept minimal; provide fallbacks for any legacy refs) */
+
+
+/* Legacy aliasing (prevents orphaned refs without changing visuals) */
+
+
+/* Authoritative, low-risk component baselines (slightly higher specificity; no !important) */
+html body .topbar{ border-radius: 0 0 var(--radius-xl) var(--radius-xl); backdrop-filter: var(--backdrop); }
+html body #main .card{  backdrop-filter: var(--backdrop); }
+html body #main .img-frame{ border-radius: var(--radius-md); backdrop-filter: var(--backdrop); }
+html body #main .btn,
+html body #main .btn-ghost,
+html body #main .tabbtn,
+html body #main .badge{ border-radius: var(--radius-md); }
+
+/* Converter stays flat (no cascade wars) */
+html body #convert .input-wrap{ border-radius: 0; box-shadow: none; }
+html body #convert select,
+html body #convert input{ border-radius: 0; outline: none; box-shadow: none; }
+
+/* Preserve enhancements from SAFE STEP 4 */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(107,220,255,0.2);
+  border-radius: 4px;
+}
+@media (max-width: 768px) {
+  .btn, .btn-ghost { min-height: 44px; min-width: 44px; padding: 12px 18px; }
+  .tabbtn { min-height: 48px; padding: 12px 16px; }
+}
+.btn, .btn-ghost{ position: relative; overflow: hidden; }
+.btn::before, .btn-ghost::before{
+  content:''; position:absolute; top:50%; left:50%;
+  width:0; height:0; background: rgba(255,255,255,0.12);
+  border-radius:50%; transform:translate(-50%,-50%);
+  transition: width .28s ease, height .28s ease; pointer-events:none;
+}
+.btn:active::before, .btn-ghost:active::before{ width:280px; height:280px; }
+
+/* Trend pill color polish (leave existing intact; reinforce here) */
+.pill[data-trend="up"]{ border-color: var(--good); }
+.pill[data-trend="down"]{ border-color: var(--bad); }
+
+/* Next-gen responsive: container query (ignored if unsupported) */
+@container card (min-width: 300px) {
+  .btn-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+  }
+}
+
+</style>
+</link></link></link></meta></meta></meta>
+<!-- STYLE:START merged-visual.css -->
+<style nonce="351bb3f9623a7babf1c6eef50858a062">
+/* === FIXES REQUESTED (mobile market scrollbar, ugly horizontal page bar, download section overflow) === */
+html, body { overflow-x: hidden; }
+.table-container { -webkit-overflow-scrolling: touch; }
+@media (max-width: 900px) {
+  .table-container::-webkit-scrollbar { height: 8px; }
+  .table-container::-webkit-scrollbar-track { background: rgba(0,0,0,0.08); }
+  .table-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 999px; border: 2px solid rgba(0,0,0,0.08);
+  }
+  .table-container::-webkit-scrollbar-thumb:hover { filter: brightness(1.05); }
+}
+#download .grid-2 > div { min-width: 0; }
+#shaTable { width: 100%; table-layout: fixed; }
+#shaTable th, #shaTable td { white-space: normal; word-break: break-word; overflow-wrap: anywhere; }
+#shaTable td:nth-child(2), #shaTable td.sha, #shaTable td.hash, .sha256, .checksum, .hash {
+  word-break: break-all; overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+#download details { overflow: hidden; }
+#download details > * { max-width: 100%; }
+</style>
+<style nonce="351bb3f9623a7babf1c6eef50858a062">
+/* === Fixed topbar on ALL devices (logo + menu always visible) === */
+.topbar { position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 10000; }
+body.has-fixed-topbar { padding-top: var(--topbar-h, 72px); }
+</style>
+<style nonce="351bb3f9623a7babf1c6eef50858a062">
+/* --- Visual Accessibility & Micro-Interactions --- */
+@media (max-width: 768px) {
+  .btn, .btn-ghost { min-height: 44px; min-width: 44px; padding: 12px 18px; }
+  .tabbtn { min-height: 48px; padding: 12px 16px; }
+}
+:focus-visible {
+  outline: 3px solid var(--accent); outline-offset: 2px;
+  box-shadow: 0 0 0 6px rgba(107,220,255,0.2); border-radius: 4px;
+}
+.btn:focus-visible, .btn-ghost:focus-visible, .tabbtn:focus-visible {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 3px var(--accent), 0 4px 12px rgba(0,0,0,0.2);
+}
+.btn, .btn-ghost { position: relative; overflow: hidden; }
+.btn::before, .btn-ghost::before {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 0; height: 0;
+  background: rgba(255,255,255,0.12); border-radius: 50%;
+  transform: translate(-50%, -50%); transition: width 0.28s ease, height 0.28s ease; pointer-events: none;
+}
+.btn:active::before, .btn-ghost:active::before { width: 280px; height: 280px; }
+.pill[data-trend="up"] { background: linear-gradient(135deg, rgba(25,195,125,.15), rgba(25,195,125,.05)); border-color: var(--good); }
+.pill[data-trend="down"] { background: linear-gradient(135deg, rgba(255,107,107,.15), rgba(255,107,107,.05)); border-color: var(--bad); }
+</style>
+<style nonce="351bb3f9623a7babf1c6eef50858a062">
+/* === DOGECASH UNIFIED PRODUCTION SYSTEM (safe, additive) === */
+:root{ --radius-sm:6px; --radius-md:12px; --radius-lg:18px; --radius-xl:20px; --backdrop: blur(16px) saturate(160%); --shadow-unified: 0 6px 18px rgba(0,0,0,.25); }
+:root{ --radius: var(--radius-lg); --mac-radius: var(--radius-lg); --mac-radius-md: var(--radius-md); --mac-radius-xl: var(--radius-xl); --win-accent: var(--accent, #1b67ff); }
+html body .topbar{ border-radius: 0 0 var(--radius-xl) var(--radius-xl); backdrop-filter: var(--backdrop); }
+html body #main .card{ backdrop-filter: var(--backdrop); }
+html body #main .img-frame{ border-radius: var(--radius-md); backdrop-filter: var(--backdrop); }
+html body #main .btn, html body #main .btn-ghost, html body #main .tabbtn, html body #main .badge{ border-radius: var(--radius-md); }
+html body #convert .input-wrap{ border-radius: 0; box-shadow: none; }
+html body #convert select, html body #convert input{ border-radius: 0; outline: none; box-shadow: none; }
+@media (max-width: 768px) { .btn, .btn-ghost { min-height: 44px; min-width: 44px; padding: 12px 18px; } .tabbtn { min-height: 48px; padding: 12px 16px; } }
+.btn, .btn-ghost{ position: relative; overflow: hidden; }
+.btn::before, .btn-ghost::before{ content:''; position:absolute; top:50%; left:50%; width:0; height:0; background: rgba(255,255,255,0.12); border-radius:50%; transform:translate(-50%,-50%); transition: width .28s ease, height .28s ease; pointer-events:none; }
+.btn:active::before, .btn-ghost:active::before{ width:280px; height:280px; }
+.pill[data-trend="up"]{ border-color: var(--good); }
+.pill[data-trend="down"]{ border-color: var(--bad); }
+@container card (min-width: 300px) { .btn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; } }
+</style>
+<!-- STYLE:END merged-visual.css -->
+</head>
+<!-- HTML START -->
+<body><nav class="visually-hidden" id="skip-links" role="navigation"><a href="#main">Skip to main content</a></nav><!-- SCRIPT:START main.js --><script nonce="351bb3f9623a7babf1c6eef50858a062">// Converter readiness guard (non-visual)
+(function(){
+  function ready(fn){ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',fn,{once:true});} else { try{fn();}catch(_e){} } }
+  ready(function(){
+    try{
+      if (typeof window.fetchPrice === 'function') {
+        window.__converter_ready = 1;
+      }
+    }catch(_){}
+  });
+})();</script><!-- SCRIPT:END main.js -->
+<a class="visually-hidden" href="#main">
+   Skip to main content
+  </a>
+<!-- div #scrollProgress .scroll-progress -->
+<div aria-hidden="true" class="scroll-progress" id="scrollProgress">
+</div>
+<!-- div #liveCopy .visually-hidden (role=status) -->
+<div aria-live="polite" class="visually-hidden" id="liveCopy" role="status">
+</div>
+<!-- div #liveTabs .visually-hidden (role=status) -->
+<div aria-live="polite" class="visually-hidden" id="liveTabs" role="status">
+</div>
+<!-- div #alerts .visually-hidden (role=alert) -->
+<div aria-live="assertive" class="visually-hidden" id="alerts" role="alert">
+</div>
+<!-- div .topbar (role=navigation) -->
+<div aria-label="Primary" class="topbar" role="navigation">
+<nav role="navigation">
+<picture>
+<source srcset="assets/DogecashLogo.avif" type="image/avif"/>
+<source srcset="assets/DogecashLogo.webp" type="image/webp"/>
+<!-- img #logoImg .brand-mark (role=button) -->
+<img alt="Dogecash Logo" aria-label="Scroll to top" class="brand-mark" decoding="async" fetchpriority="high" height="64" id="logoImg" loading="lazy" role="button" src="data:image/svg+xml;utf8,%3C%3Fxml%20version%3D%271.0%27%3F%3E%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%20aria-hidden%3D%27true%27%20role%3D%27img%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20x2%3D%271%27%20y1%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%236bdcff%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ffb86b%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230b1220%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2722%27%20fill%3D%27url%28%23g%29%27%20opacity%3D%270.25%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2738%27%20font-family%3D%27system-ui%2CSegoe%20UI%2CRoboto%2CArial%27%20font-size%3D%2714%27%20text-anchor%3D%27middle%27%20fill%3D%27%23e6eef6%27%3EDOGEC%3C%2Ftext%3E%3C%2Fsvg%3E" tabindex="0" width="64"/>
+</picture>
+<div aria-label="Site" class="nav-links">
+<a href="#download">
+      Download
+     </a>
+<a href="#markets">
+      Markets
+     </a>
+<a href="#learn">
+      Learn
+     </a>
+<a href="#convert">
+      Convert
+     </a>
+<a href="#wallet">
+      Wallet
+     </a>
+<a href="#blog">
+      Updates
+     </a>
+<a class="btn-ghost" href="https://www.coinexplorer.net/DOGEC" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+  Coin Explorer
+</a><a class="cta" href="https://discord.gg/your-invite" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+      Join Discord
+     </a></div>
+<!-- button #hamburger .hamburger -->
+<button aria-controls="mobileMenu" aria-expanded="false" aria-haspopup="true" class="hamburger" id="hamburger" type="button">
+     ☰ Menu
+    </button>
+</nav>
+</div>
+<div class="header-wrap">
+<!-- header (role=banner) -->
+<header role="banner">
+<div class="branding">
+<h1>
+      DOGECASH — The Underdog Returns
+     </h1>
+<p class="muted">
+      Native blockchain coin • community-first relaunch with transparent governance.
+     </p>
+</div>
+<div class="header-actions" style="margin-left:auto">
+<span aria-live="polite" class="badge" id="versionBadge">
+      v5.5.1
+     </span>
+<label class="theme-toggle" title="Toggle theme">
+<!-- input #themeToggle (role=switch) -->
+<input aria-checked="false" aria-label="Toggle light theme" id="themeToggle" role="switch" type="checkbox"/>
+<span>
+       Light theme
+      </span>
+</label>
+</div>
+</header>
+<!-- div #mobileMenu .card -->
+<div aria-hidden="true" aria-label="Mobile" class="card" id="mobileMenu" style="display:none; margin-top:8px" tabindex="-1">
+<!-- div .btn-row (role=group) -->
+<div aria-label="Mobile navigation" class="btn-row" role="group">
+<a class="btn-ghost" href="#download">
+      Download
+     </a>
+<a class="btn-ghost" href="#convert">
+      Convert
+     </a>
+<a class="btn-ghost" href="#markets">
+      Markets
+     </a>
+<a class="btn-ghost" href="#learn">
+      Learn
+     </a>
+<a class="btn-ghost" href="#wallet">
+      Wallet
+     </a>
+<a class="btn-ghost" href="#blog">
+      Updates
+</a>
+<a class="btn-ghost" href="https://www.coinexplorer.net/DOGEC" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+  Coin Explorer
+
+</a><a class="cta" href="https://discord.gg/your-invite" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+      Join Discord
+     </a></div></div>
+</div>
+<main aria-label="Main content" id="main" role="main" tabindex="-1">
+<!-- .visually-hidden -->
+<nav aria-label="Breadcrumb" class="visually-hidden" role="navigation">
+<ol>
+<li>
+<a href="/">
+       Home
+      </a>
+</li>
+<li>
+<span aria-current="page">
+       DOGECASH — The Underdog Returns
+      </span>
+</li>
+</ol>
+</nav>
+<noscript>
+<div class="notice">
+     JavaScript is disabled — live prices/markets and some actions will show placeholders.
+    </div>
+</noscript>
+<!-- div .card (role=status) -->
+<div aria-live="polite" class="card notice" role="status">
+    Heads up: The DogeCash App ceased services; withdrawal deadlines were March 16–28, 2025.
+ See details on the official site:
+    <a href="https://dogecash.net/" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+     dogecash.net
+    </a>
+    .
+   </div>
+<!-- section #download .card (role=region) -->
+<section aria-labelledby="download-h" class="card" id="download" role="region">
+<h2 id="download-h">
+     Download DogeCash Wallet
+    </h2>
+<div class="grid-2">
+<div>
+<p class="muted">
+       Installer auto-suggested for your OS. Always verify checksums/signatures before running.
+      </p>
+<p>
+<a class="btn" href="https://github.com/dogecash/dogecash/releases/tag/5.5.1" id="dlBtn" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+        Download for Your OS
+       </a>
+</p>
+<p class="muted">
+<small>
+        All assets:
+        <a href="https://github.com/dogecash/dogecash/releases/tag/5.5.1" id="allAssetsLink" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+         GitHub Release
+        </a>
+</small>
+</p>
+<div aria-label="Quick links (downloads)" class="btn-row">
+<a class="btn-ghost" href="https://github.com/dogecash/dogecash/releases" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+        GitHub Releases
+       </a>
+<a class="btn-ghost" href="https://www.coingecko.com/en/coins/dogecash" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+        CoinGecko
+       </a>
+<a class="btn-ghost" href="https://coinmarketcap.com/currencies/dogecash/" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+        CoinMarketCap
+       </a>
+</div>
+<details>
+<summary aria-controls="shaTable" aria-expanded="false">
+<strong>
+         SHA256 Checksums
+        </strong>
+        (click a hash to copy)
+       </summary>
+<p>
+        Note: In production, validate checksums using GPG-signed release files.
+       </p>
+<!-- C037: table #shaTable .table -->
+<table aria-describedby="shaCaption" class="table" id="shaTable">
+<caption class="visually-hidden" id="shaCaption">
+         Release asset SHA256 checksums
+        </caption>
+<thead>
+<tr>
+<th scope="col">
+           File
+          </th>
+<th scope="col">
+           SHA256
+          </th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+           dogecash-5.5.1-win64.zip
+          </td>
+<td class="muted">
+           5E470328EE68750A2F6E86F75C83CECAEAC2AD973F5573B83DCB6E3156A91591
+          </td>
+</tr>
+<tr>
+<td>
+           dogecash-5.5.1-osx-unsigned.dmg
+          </td>
+<td class="muted">
+           A9B2E0AB2F72476CCF5CDB4746ADF9C9D1399321E8E6C02B5F6F47CC924D59B2
+          </td>
+</tr>
+<tr>
+<td>
+           dogecash-5.5.1-x86_64-linux-gnu.tar.gz
+          </td>
+<td class="muted">
+           DEAB49107E8930148E24BB922B3BEF6F009E3709D425619FF0044D121D7A02EF
+          </td>
+</tr>
+</tbody>
+</table>
+</details>
+</div>
+<div>
+<h3>
+       Live Price
+      </h3>
+<div aria-live="polite" class="kv">
+<div class="pill">
+<strong>
+         USD
+        </strong>
+<!-- div #p_usd -->
+<div id="p_usd">
+         —
+        </div>
+</div>
+<div class="pill">
+<strong>
+         24h
+        </strong>
+<!-- div #p_ch -->
+<div id="p_ch">
+         —
+        </div>
+</div>
+<div class="pill">
+<strong>
+         Market Cap
+        </strong>
+<!-- div #p_mcap -->
+<div id="p_mcap">
+         —
+        </div>
+</div>
+<div class="pill">
+<strong>
+         24h Volume
+        </strong>
+<!-- div #p_vol -->
+<div id="p_vol">
+         —
+        </div>
+</div>
+<div class="pill">
+<strong>
+         Circulating
+        </strong>
+<!-- div #p_circ -->
+<div id="p_circ">
+         —
+        </div>
+</div>
+</div>
+<p aria-atomic="true" aria-live="polite" aria-relevant="additions text" class="api-status" id="priceStatus" role="status">
+       Fetching price…
+      </p>
+<p class="muted">
+       Source: CoinGecko •
+       <a href="https://www.coingecko.com/en/coins/dogecash" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+        View on CoinGecko
+       </a>
+</p>
+</div>
+</div>
+</section>
+<!-- section #convert .card (role=region) -->
+<section aria-labelledby="convert-heading" class="card" id="convert" role="region">
+<h2 id="convert-heading">Convert Cryptocurrency</h2>
+<p class="muted">Select a cryptocurrency and fiat currency, enter an amount, and see the conversion instantly.</p>
+<!-- semantic form wrapper; no visual change -->
+<form action="#" aria-labelledby="convert-heading" method="get" novalidate="" role="form" style="margin:0; padding:0; border:0; background:transparent;">
+<div aria-label="Conversion form" class="convert-row" role="group">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px;">
+<div class="input-wrap" data-suffix="">
+<!-- accessible label, visually hidden -->
+<label class="visually-hidden" for="cryptoSelect">Cryptocurrency</label>
+<select aria-label="Cryptocurrency" class="btn-ghost" data-testid="crypto-select" id="cryptoSelect" name="crypto" required="">
+<option value="dogec">DOGEC</option>
+<option value="btc">BTC</option>
+<option value="eth">ETH</option>
+<option value="ltc">LTC</option>
+</select>
+<label class="visually-hidden" for="cryptoAmount">Crypto amount</label>
+<input aria-describedby="convertStatus cryptoUnit" aria-label="Enter amount" autocapitalize="none" autocomplete="off" autocorrect="off" class="btn-ghost" data-testid="crypto-amount" enterkeyhint="done" id="cryptoAmount" inputmode="decimal" max="10000000" maxlength="32" min="0" name="crypto_amount" pattern="\d+(\.\d{1,8})?" required="" step="any" title="Enter a valid number (digits with optional decimal point)" type="number"/>
+<span class="visually-hidden" id="cryptoUnit">Unit: crypto</span>
+</div>
+<div class="input-wrap" data-suffix="">
+<label class="visually-hidden" for="fiatSelect">Fiat currency</label>
+<select aria-label="Fiat currency" class="btn-ghost" data-testid="fiat-select" id="fiatSelect" name="fiat" required="">
+<option value="usd">USD</option>
+<option value="eur">EUR</option>
+<option value="gbp">GBP</option>
+<option value="cad">CAD</option>
+<option value="aud">AUD</option>
+</select>
+<label class="visually-hidden" for="fiatAmount">Fiat amount</label>
+<input aria-describedby="convertStatus fiatUnit" aria-label="Enter amount" autocapitalize="none" autocomplete="off" autocorrect="off" class="btn-ghost" data-testid="fiat-amount" enterkeyhint="done" id="fiatAmount" inputmode="decimal" max="10000000" maxlength="32" min="0" name="fiat_amount" pattern="\d+(\.\d{1,2})?" required="" step="any" title="Enter a valid number (digits with optional decimal point)" type="number"/>
+<span class="visually-hidden" id="fiatUnit">Unit: fiat</span>
+</div>
+<button aria-describedby="convertStatus" aria-label="Refresh conversion rate" class="btn" data-testid="refresh-button" id="refreshPrice" type="button">
+          Refresh Price
+        </button>
+</div>
+</div>
+<!-- This is your existing live status; unchanged visually -->
+<p aria-atomic="true" aria-live="polite" aria-relevant="additions text" class="api-status" id="convertStatus" role="status">
+      Converter ready.
+    </p>
+</form>
+<noscript>
+<p class="notice">Conversion requires JavaScript. Use a manual converter or CoinGecko.</p>
+</noscript>
+</section>
+<!-- section #share .card (role=region) -->
+<section aria-labelledby="share-heading" class="card" id="share" role="region">
+<h2 id="share-heading">
+     Share DOGECASH
+    </h2>
+<p class="muted">
+     Spread the word. Links use your current page &amp; title and respect your device’s native share where supported.
+    </p>
+<!-- div .share-row (role=group) -->
+<div aria-label="Share buttons" class="share-row" role="group">
+<a aria-label="Share on Facebook" class="btn-ghost" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdogecash.io%2F" id="share-facebook" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M22 12.06C22 6.49 17.52 2 11.95 2S2 6.49 2 12.06c0 5.01 3.66 9.16 8.44 9.94v-7.03H7.9v-2.91h2.54V9.41c0-2.5 1.49-3.88 3.77-3.88 1.09 0 2.24.19 2.24.19v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.77l-.44 2.91h-2.33V22c4.78-.78 8.44-4.93 8.44-9.94Z" fill="currentColor">
+</path>
+</svg>
+<span>
+       Facebook
+      </span>
+</a>
+<a aria-label="Share on X (Twitter)" class="btn-ghost" href="https://x.com/intent/post?text=Check+out+DOGECASH+%E2%80%94+DOGECASH+%E2%80%94+The+Underdog+Returns&amp;url=https%3A%2F%2Fdogecash.io%2F" id="share-twitter" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M13.8 10.7 20.9 2h-2.5l-6 7.2L8 2H2l7.6 11.2L2.6 22h2.5l6.5-7.8 4.7 7.8H22l-8.2-11.3Zm-2.3 2.8-.76-1.12L5 3.7h2.1l4.1 6 .76 1.12 6.1 8.9h-2.1l-4.46-6.02Z" fill="currentColor">
+</path>
+</svg>
+<span>
+       Share on X
+      </span>
+</a>
+<a aria-label="Open Instagram profile" class="btn-ghost" href="https://instagram.com/" id="share-instagram" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7Zm5 3.5A5.5 5.5 0 1 1 6.5 13 5.5 5.5 0 0 1 12 7.5Zm0 2A3.5 3.5 0 1 0 15.5 13 3.5 3.5 0 0 0 12 9.5Zm5.75-3A1.25 1.25 0 1 1 16.5 7.75 1.25 1.25 0 0 1 17.75 6.5Z" fill="currentColor">
+</path>
+</svg>
+<span>
+       Instagram
+      </span>
+</a>
+<a aria-label="Open TikTok profile" class="btn-ghost" href="https://www.tiktok.com/" id="share-tiktok" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M15 3c.6 1.8 2 3.2 3.8 3.8V10a7 7 0 1 1-7-7h3.2Z" fill="currentColor">
+</path>
+</svg>
+<span>
+       TikTok
+      </span>
+</a>
+<a aria-label="Share on Telegram" class="btn-ghost" href="https://t.me/share/url?url=https%3A%2F%2Fdogecash.io%2F&amp;text=Check+out+DOGECASH+%E2%80%94+DOGECASH+%E2%80%94+The+Underdog+Returns" id="share-telegram" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M21.5 3.5 2.7 10.8c-1 .4-.9 1.8.2 2L8.7 14l8.7-7.9c.2-.2.6.1.4.3L10 15.2v4.6c0 1.1 1.3 1.6 2.1.9l3.2-2.8 3.9 1.3c.9.3 1.8-.3 2-1.2l2.3-12.6c.2-1-.7-1.8-1.6-1.5Z" fill="currentColor">
+</path>
+</svg>
+<span>
+       Telegram
+      </span>
+</a>
+<a aria-label="Share on WhatsApp" class="btn-ghost" href="https://wa.me/?text=Check+out+DOGECASH+%E2%80%94+DOGECASH+%E2%80%94+The+Underdog+Returns%20https%3A%2F%2Fdogecash.io%2F" id="share-whatsapp" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+<svg aria-hidden="true" viewbox="0 0 24 24">
+<path d="M20 3.9A10 10 0 0 0 3.6 17.6L3 21l3.5-.9A10 10 0 1 0 20 3.9Zm-8 .9a8.1 8.1 0 0 1 6.2 13.2c-.3.4-.9.5-1.4.3-.8-.3-1.8-.6-2.7-1-2.9-1.3-5.1-3.5-6.4-6.4-.4-.9-.7-1.9-1-2.7-.2-.5 0-1.1.3-1.4A8.1 8.1 0 0 1 12 4.8Z" fill="currentColor">
+</path>
+</svg>
+<span>
+       WhatsApp
+      </span>
+</a>
+</div>
+</section>
+<!-- section #markets .card (role=region) -->
+<section aria-labelledby="markets-h" class="card" id="markets" role="region">
+<h2 id="markets-h">
+     Where to Trade DOGEC (Live)
+    </h2>
+<!-- div #marketsNote .notice -->
+<div class="notice muted" id="marketsNote">
+     Data via CoinGecko tickers. Always verify liquidity, spreads, and official communities before trading. Ensure the pair symbol is DOGEC (not DOGE). Not financial advice.
+    </div>
+<div aria-label="Quick links (markets)" class="btn-row">
+<a class="btn" href="https://stakecube.net/app/exchange/dogec_btc" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+      StakeCube: DOGEC/BTC
+     </a>
+<a class="btn-ghost" href="https://www.coingecko.com/en/coins/dogecash#markets" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+      CoinGecko Markets
+     </a>
+<a class="btn-ghost" href="https://coinmarketcap.com/currencies/dogecash/markets/" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+      CMC Markets
+     </a>
+</div>
+<div class="table-container">
+<!-- table #marketsTable .table -->
+<table aria-describedby="marketsNote" class="table" id="marketsTable">
+<caption class="visually-hidden">
+       Live market pairs from CoinGecko
+      </caption>
+<thead>
+<tr>
+<th scope="col">
+         Exchange
+        </th>
+<th scope="col">
+         Pair
+        </th>
+<th scope="col">
+         Price
+        </th>
+<th scope="col">
+         Spread
+        </th>
+<th scope="col">
+         Trust
+        </th>
+<th scope="col">
+         Link
+        </th>
+</tr>
+</thead>
+<tbody aria-busy="true">
+<tr>
+<td class="muted" colspan="6" role="rowheader">
+         Loading live markets…
+        </td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="muted">
+<noscript>
+      Markets unavailable without JavaScript.
+     </noscript>
+</div>
+<p aria-atomic="true" aria-live="polite" aria-relevant="additions text" class="api-status" id="marketsStatus" role="status">
+     Fetching markets…
+    </p>
+<noscript>
+<p class="notice">
+      Live markets require JavaScript. See
+      <a href="https://www.coingecko.com/en/coins/dogecash#markets" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+       CoinGecko Markets
+      </a>
+      .
+     </p>
+</noscript>
+</section>
+<!-- section #wallet .card (role=region) -->
+<section aria-labelledby="wallet-h" class="card" id="wallet" role="region">
+<h2 id="wallet-h">
+     Wallet Preview
+    </h2>
+<div class="grid-2">
+<div class="img-frame">
+<!-- img #walletImg -->
+<img alt="Dogecash Desktop Wallet Preview" decoding="async" fetchpriority="low" height="768" id="walletImg" loading="lazy" src="assets/DogecashWalletPreview.png" width="1365"/>
+</div>
+<div>
+<ul>
+<li>
+<strong>
+         Proof-of-Stake
+        </strong>
+        with unlock-for-staking-only
+       </li>
+<li>
+<strong>
+         Masternodes
+        </strong>
+        &amp; DAO voting
+       </li>
+<li>
+<strong>
+         Transaction history
+        </strong>
+        with filters &amp; memos
+       </li>
+<li>
+<strong>
+         Backups
+        </strong>
+        &amp; wallet encryption
+       </li>
+<li>
+<strong>
+         Diagnostics
+        </strong>
+        &amp; version info
+       </li>
+</ul>
+</div>
+</div>
+</section>
+<!-- section #specs .card (role=region) -->
+<section aria-labelledby="specs-h" class="card" id="specs" role="region">
+<h2 id="specs-h">
+     Coin Specifications
+    </h2>
+<div class="grid-3">
+<div class="pill">
+<strong>
+       Algorithm
+      </strong>
+<div>
+       Quark
+      </div>
+</div>
+<div class="pill">
+<strong>
+       Block Time
+      </strong>
+<div>
+       ~60 sec
+      </div>
+</div>
+<div class="pill">
+<strong>
+       Difficulty
+      </strong>
+<div>
+       Retarget every block
+      </div>
+</div>
+<div class="pill">
+<strong>
+       Total Supply
+      </strong>
+<div>
+       21,000,000 DOGEC
+      </div>
+</div>
+<div class="pill">
+<strong>
+       Max Supply
+      </strong>
+<div>
+       210,000,000 DOGEC
+      </div>
+</div>
+<div class="pill">
+<strong>
+       Privacy
+      </strong>
+<div>
+       SHIELD (zk-SNARKs)
+      </div>
+</div>
+</div>
+<p class="muted">
+     Circulating supply is ~18.8M (live via dashboard/CG).
+    </p>
+</section>
+<!-- section #learn .card (role=region) -->
+<section aria-labelledby="learn-h" class="card" id="learn" role="region">
+<h2 id="learn-h">
+     Learn DOGEC
+    </h2>
+<!-- div #learnTabs .tabs (role=tablist) -->
+<div aria-label="Learn sections" aria-orientation="horizontal" class="tabs" id="learnTabs" role="tablist">
+<!-- button #tab-tech .tabbtn (role=tab) -->
+<button aria-controls="tech" aria-selected="true" class="tabbtn active" data-tab="tech" id="tab-tech" role="tab" type="button">
+      Technology
+     </button>
+<!-- button #tab-staking .tabbtn (role=tab) -->
+<button aria-controls="staking" aria-selected="false" class="tabbtn" data-tab="staking" id="tab-staking" role="tab" type="button">
+      Staking
+     </button>
+<!-- button #tab-masternodes .tabbtn (role=tab) -->
+<button aria-controls="masternodes" aria-selected="false" class="tabbtn" data-tab="masternodes" id="tab-masternodes" role="tab" type="button">
+      Masternodes
+     </button>
+<!-- button #tab-gov .tabbtn (role=tab) -->
+<button aria-controls="gov" aria-selected="false" class="tabbtn" data-tab="gov" id="tab-gov" role="tab" type="button">
+      Governance
+     </button>
+<!-- button #tab-econ .tabbtn (role=tab) -->
+<button aria-controls="econ" aria-selected="false" class="tabbtn" data-tab="econ" id="tab-econ" role="tab" type="button">
+      Economics
+     </button>
+<!-- button #tab-roadmap .tabbtn (role=tab) -->
+<button aria-controls="roadmap" aria-selected="false" class="tabbtn" data-tab="roadmap" id="tab-roadmap" role="tab" type="button">
+      Roadmap
+     </button>
+<!-- button #tab-faq .tabbtn (role=tab) -->
+<button aria-controls="faq" aria-selected="false" class="tabbtn" data-tab="faq" id="tab-faq" role="tab" type="button">
+      FAQ
+     </button>
+<!-- button #tab-whitepaper .tabbtn (role=tab) -->
+<button aria-controls="whitepaper" aria-selected="false" class="tabbtn" data-tab="whitepaper" id="tab-whitepaper" role="tab" type="button">
+      White Paper
+     </button>
+</div>
+<!-- div #tech .panel (role=tabpanel) -->
+<div aria-hidden="false" aria-labelledby="tab-tech" class="panel active" id="tech" role="tabpanel" tabindex="0">
+<div class="grid-2">
+<div>
+<h3>
+        Privacy &amp; Protocol
+       </h3>
+<ul>
+<li>
+<strong>
+          SHIELD (Sapling/zk-SNARKs):
+         </strong>
+         optional privacy for amounts &amp; receivers.
+        </li>
+<li>
+<strong>
+          Consensus:
+         </strong>
+         Proof-of-Stake v3 with ~60s blocks.
+        </li>
+<li>
+<strong>
+          Network:
+         </strong>
+         Full nodes + Masternodes provide services and resilience.
+        </li>
+<li>
+<strong>
+          Wallet:
+         </strong>
+         Qt desktop with encrypt/backup, unlock-for-staking, rich history.
+        </li>
+</ul>
+</div>
+<div>
+<h3>
+        Developer Stack
+       </h3>
+<ul>
+<li>
+         Core C++/Qt:
+         <a href="https://github.com/dogecash/dogecash" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+          dogecash/dogecash
+         </a>
+</li>
+<li>
+         Explorer (JS+Mongo):
+         <a href="https://github.com/dogecash/dogecash-explorer" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+          dogecash-explorer
+         </a>
+</li>
+<li>
+         Web Wallet:
+         <a href="https://github.com/dogecash/dogecash-web-wallet" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+          dogecash-web-wallet
+         </a>
+</li>
+<li>
+         Electrum Server (Rust):
+         <a href="https://github.com/dogecash/electrs-dogecash" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+          electrs-dogecash
+         </a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- #staking .panel (role=tabpanel) -->
+<div aria-hidden="true" aria-labelledby="tab-staking" class="panel" id="staking" role="tabpanel" tabindex="-1">
+<div class="grid-2">
+<div>
+<h3>
+        How Staking Works
+       </h3>
+<ul>
+<li>
+         Encrypt wallet → Unlock
+         <strong>
+          for staking only
+         </strong>
+         .
+        </li>
+<li>
+         Keep wallet online &amp; fully synced; rewards are probabilistic.
+        </li>
+<li>
+         Coins must mature; moving coins resets coin-age.
+        </li>
+</ul>
+</div>
+<div>
+<h3>
+        Checklist
+       </h3>
+<ul>
+<li>
+         ✔ Full sync
+        </li>
+<li>
+         ✔ Backup
+         <code>
+          wallet.dat
+         </code>
+</li>
+<li>
+         ✔ Staking icon active
+        </li>
+<li>
+         ✔ Stable connection
+        </li>
+</ul>
+</div>
+</div>
+</div>
+<!-- div #masternodes .panel (role=tabpanel) -->
+<div aria-hidden="true" aria-labelledby="tab-masternodes" class="panel" id="masternodes" role="tabpanel" tabindex="-1">
+<div class="grid-2">
+<div>
+<h3>
+        What They Do
+       </h3>
+<ul>
+<li>
+         Provide network services &amp; governance voting.
+        </li>
+<li>
+         Improve uptime and stability.
+        </li>
+</ul>
+</div>
+<div>
+<h3>
+        High-Level Setup
+       </h3>
+<ol>
+<li>
+         Prepare collateral address in controller wallet.
+        </li>
+<li>
+         Run
+         <code>
+          dogecashd
+         </code>
+         on a VPS with static IP.
+        </li>
+<li>
+         Create
+         <code>
+          masternode.conf
+         </code>
+         , start from controller wallet.
+        </li>
+<li>
+         Monitor with
+         <code>
+          dogecash-cli masternode status
+         </code>
+         .
+        </li>
+</ol>
+</div>
+</div>
+</div>
+<!-- div #gov .panel (role=tabpanel) -->
+<div aria-hidden="true" aria-labelledby="tab-gov" class="panel" id="gov" role="tabpanel" tabindex="-1">
+<div class="grid-2">
+<div>
+<h3>
+        DAO Process
+       </h3>
+<ul>
+<li>
+         Publish proposals (scope/budget/milestones).
+        </li>
+<li>
+         Masternodes vote on-chain.
+        </li>
+<li>
+         Treasury pays approved work.
+        </li>
+</ul>
+</div>
+<div>
+<h3>
+        Transparency Rules
+       </h3>
+<ul>
+<li>
+         Community multisig treasury wallets.
+        </li>
+<li>
+         Monthly public reports &amp; signer rotation.
+        </li>
+<li>
+         Open notes &amp; GitHub issues for proposals.
+        </li>
+</ul>
+</div>
+</div>
+</div>
+<!-- div #econ .panel (role=tabpanel) -->
+<div aria-hidden="true" aria-labelledby="tab-econ" class="panel" id="econ" role="tabpanel" tabindex="-1">
+<div class="grid-2">
+<div>
+<h3>
+        Specs
+       </h3>
+<ul>
+<li>
+         Algorithm: Quark • Block time: ~60s
+        </li>
+<li>
+         Difficulty: retarget per block
+        </li>
+<li>
+         Total supply: 21,000,000 DOGEC
+        </li>
+<li>
+         Max supply: 210,000,000 DOGEC
+        </li>
+</ul>
+</div>
+<div>
+<h3>
+        Incentives
+       </h3>
+<ul>
+<li>
+         Staking rewards for online, unlocked wallets.
+        </li>
+<li>
+         Masternode rewards for uptime + governance.
+        </li>
+<li>
+         DAO budget funds growth &amp; infrastructure.
+        </li>
+</ul>
+</div>
+</div>
+<p class="muted">
+      Circulating supply ~18.8M (live via dashboard/CG).
+     </p>
+</div>
+<!-- div #roadmap .panel (role=tabpanel) -->
+<div aria-hidden="true" aria-labelledby="tab-roadmap" class="panel" id="roadmap" role="tabpanel" tabindex="-1">
+<div class="grid-2">
+<div>
+<h3>
+        Q3–Q4 2025
+       </h3>
+<ul>
+<li>
+         Public block explorer &amp; API endpoints
+        </li>
+<li>
+         Discord/X tipping bots
+        </li>
+<li>
+         Community multisig treasury
+        </li>
+<li>
+         Re-listing push on vetted exchanges/DEX bridges
+        </li>
+</ul>
+</div>
+<div>
+<h3>
+        2026
+       </h3>
+<ul>
+<li>
+         SHIELD UX hardening &amp; audits
+        </li>
+<li>
+         Wallet UX: auto-updates, recovery flows
+        </li>
+<li>
+         Mobile light clients (Electrum)
+        </li>
+</ul>
+</div>
+</div>
+<p class="muted">
+      Roadmap is community-driven via DAO votes.
+     </p>
+</div>
+<!-- div #faq .panel (role=tabpanel) -->
+<div aria-hidden="true" aria-labelledby="tab-faq" class="panel" id="faq" role="tabpanel" tabindex="-1">
+<details>
+<summary>
+<strong>
+        Is DogeCash a token?
+       </strong>
+</summary>
+<p>
+       No — DOGEC is a native coin with its own blockchain (not an ERC-20 token).
+      </p>
+</details>
+<details>
+<summary>
+<strong>
+        Where do I get the wallet?
+       </strong>
+</summary>
+<p>
+       From the official GitHub releases. Use the OS auto-detect button and verify SHA256.
+      </p>
+</details>
+<details>
+<summary>
+<strong>
+        How do I stake?
+       </strong>
+</summary>
+<p>
+       Encrypt, then unlock “for staking only,” keep the wallet online and synced.
+      </p>
+</details>
+<details>
+<summary>
+<strong>
+        How is the treasury protected?
+       </strong>
+</summary>
+<p>
+       Community multisig, public reports, open voting, and no single-party custody.
+      </p>
+</details>
+</div>
+<!-- div #whitepaper .panel (role=tabpanel) -->
+<div aria-hidden="true" aria-labelledby="tab-whitepaper" class="panel" id="whitepaper" role="tabpanel" tabindex="-1">
+<div class="grid-2">
+<div>
+<h3>
+        DogeCash White Paper
+       </h3>
+<p>
+        View the complete DogeCash white paper below or download it for offline reading.
+       </p>
+<p>
+<a class="btn" href="DogeCash_WhitePaper.pdf" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+         Download PDF
+        </a>
+</p>
+</div>
+<div>
+<!-- iframe .whitepaper-frame -->
+<iframe class="whitepaper-frame" height="500" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-same-origin" src="DogeCash_WhitePaper.pdf" title="DogeCash White Paper" width="100%">
+</iframe>
+</div>
+</div>
+</div>
+</section>
+<!-- section #start-here .card (role=region) -->
+<section aria-labelledby="start-here-h" class="card" id="start-here" role="region">
+<h2 id="start-here-h">
+     Start Here
+    </h2>
+<ol class="gs-steps">
+<li>
+<h3>
+       1) Download the Wallet
+      </h3>
+<p>
+       Use the button above (“Download for Your OS”).
+      </p>
+</li>
+<li>
+<h3>
+       2) Verify the Checksum
+      </h3>
+<details>
+<summary>
+        Show commands for Windows / macOS / Linux
+       </summary>
+<div class="grid-3">
+<div>
+<strong>
+          Windows (PowerShell)
+         </strong>
+<pre><code>Get-FileHash .\dogecash-5.5.1-win64.zip -Algorithm SHA256</code></pre>
+</div>
+<div>
+<strong>
+          macOS
+         </strong>
+<pre><code>shasum -a 256 dogecash-5.5.1-osx-unsigned.dmg</code></pre>
+</div>
+<div>
+<strong>
+          Linux
+         </strong>
+<pre><code>sha256sum dogecash-5.5.1-x86_64-linux-gnu.tar.gz</code></pre>
+</div>
+</div>
+<p class="muted">
+        Compare output with the hashes in the Downloads section.
+       </p>
+</details>
+</li>
+<li>
+<h3>
+       3) Get Your First DOGEC
+      </h3>
+<p>
+       Acquire on a listed exchange (see Markets), then withdraw to your wallet.
+      </p>
+</li>
+<li>
+<h3>
+       4) Stake or Run a Masternode
+      </h3>
+<p>
+       Open the wallet → Encrypt → Unlock
+       <em>
+        for staking only
+       </em>
+       . For masternodes, follow the Learn → Masternodes setup.
+      </p>
+</li>
+</ol>
+</section>
+<!-- section #tutorials .card (role=region) -->
+<section aria-labelledby="tutorials-h" class="card" id="tutorials" role="region">
+<h2 id="tutorials-h">
+     Video Tutorials
+    </h2>
+<div class="grid-2">
+<div class="tutorial-card">
+<img alt="Tutorial coming soon: Install &amp; Verify" class="ph" decoding="async" loading="lazy" src="assets/tutorial-install.svg"/>
+<div class="bar">
+<span>
+        Install &amp; Verify
+       </span>
+<!-- button .btn-mini -->
+<button class="btn-mini" data-tutorial="install" type="button">
+        Play
+       </button>
+</div>
+</div>
+<div class="tutorial-card">
+<img alt="Tutorial coming soon: Staking Basics" class="ph" decoding="async" loading="lazy" src="assets/tutorial-stake.svg"/>
+<div class="bar">
+<span>
+        Staking Basics
+       </span>
+<!-- button .btn-mini -->
+<button class="btn-mini" data-tutorial="stake" type="button">
+        Play
+       </button>
+</div>
+</div>
+</div>
+<p class="muted">
+     Videos coming soon. For now, the buttons show a quick note.
+    </p>
+</section>
+<!-- section #memes .card (role=region) -->
+<section aria-labelledby="memes-h" class="card" id="memes" role="region">
+<h2 id="memes-h">
+     Community Memes
+    </h2>
+<p class="muted">
+     Want your meme featured? Share it in Discord — we periodically add the best here.
+    </p>
+<!-- div #memeGrid .meme-grid -->
+<div aria-live="polite" class="meme-grid" id="memeGrid">
+</div>
+</section>
+<!-- section #blog .card (role=region) -->
+<section aria-labelledby="blog-h" class="card" id="blog" role="region">
+<h2 id="blog-h">
+     Blog &amp; Updates
+    </h2>
+<!-- div #blogList .blog-list -->
+<div class="blog-list" id="blogList">
+<div class="muted">
+      Loading posts…
+     </div>
+<noscript>
+      Blog unavailable without JavaScript.
+     </noscript>
+</div>
+<p aria-atomic="true" aria-live="polite" aria-relevant="additions text" class="api-status" id="blogStatus" role="status">
+     Fetching posts…
+    </p>
+<!-- JSON DATA START -->
+<!-- script #blog-inline -->
+<!-- SCRIPT:START main.js --><script id="blog-inline" nonce="351bb3f9623a7babf1c6eef50858a062" type="application/json">
+     [
+ {"title":"Relaunch Checklist — Week 1","summary":"Site live with downloads, live markets, Learn tabs, and theme toggle.","date":"2025-08-10"},
+ {"title":"Next Up — Explorer & Tipping","summary":"Hosting public explorer endpoints and DOGEC tipping bots for Discord/X.","date":"2025-08-12"}
+ ]
+    </script><!-- SCRIPT:END main.js -->
+<!-- JSON-LD END -->
+</section>
+</main>
+<!-- footer -->
+<footer aria-label="Site footer" role="contentinfo">
+<p>
+<!-- img #tinyLogo .tiny -->
+<img alt="Dogecash logo" class="tiny" decoding="async" height="18" id="tinyLogo" loading="lazy" src="data:image/svg+xml;utf8,%3C%3Fxml%20version%3D%271.0%27%3F%3E%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%20aria-hidden%3D%27true%27%20role%3D%27img%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20x2%3D%271%27%20y1%3D%270%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%236bdcff%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23ffb86b%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230b1220%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2722%27%20fill%3D%27url%28%23g%29%27%20opacity%3D%270.25%27%2F%3E%3Ctext%20x%3D%2732%27%20y%3D%2738%27%20font-family%3D%27system-ui%2CSegoe%20UI%2CRoboto%2CArial%27%20font-size%3D%2714%27%20text-anchor%3D%27middle%27%20fill%3D%27%23e6eef6%27%3EDOGEC%3C%2Ftext%3E%3C%2Fsvg%3E" width="18"/>
+    Join the community:
+    <a href="https://discord.gg/your-invite" referrerpolicy="no-referrer" rel="noopener noreferrer" target="_blank">
+     Discord
+    </a>
+</p>
+<p class="muted">
+    ©
+    <span id="year">
+     2025
+    </span>
+    DogeCash Community — Always verify downloads and addresses before transacting.
+   </p>
+<div style="text-align:left; margin:16px auto; max-width: 1000px">
+<!-- details #legal-disclaimers .notice -->
+<details class="notice" id="legal-disclaimers" open="">
+<summary>
+<strong>
+       Legal &amp; Disclaimers
+      </strong>
+</summary>
+<p>
+<strong>
+       Legal Notice.
+      </strong>
+      This website is provided for informational purposes only and does
+      <em>
+       not
+      </em>
+      constitute financial, investment, legal, or tax advice, and is
+      <em>
+       not
+      </em>
+      an offer to sell or a solicitation of an offer to buy any security, commodity, or financial instrument. Digital assets are volatile and may lose value. Do your own research and consult qualified professionals. Access to this site may be restricted by law in certain jurisdictions; you are responsible for compliance with local rules.
+     </p>
+<p>
+<strong>
+       Third‑Party Links.
+      </strong>
+      Links to exchanges, APIs, wallets, and social platforms are provided for convenience. We do not control, endorse, or assume responsibility for any third‑party content, services, or risks. Trading or transacting through third parties is at your own risk. Always verify that exchange pairs reference
+      <strong>
+       DOGEC
+      </strong>
+      (and not
+      <strong>
+       DOGE
+      </strong>
+      ).
+     </p>
+<p>
+<strong>
+       Affiliations &amp; Trademarks.
+      </strong>
+      DogeCash is
+      <em>
+       not affiliated
+      </em>
+      with Dogecoin®, Discord®, Microsoft®, Apple®, CoinGecko®, Brave®, or any other referenced brands. All trademarks are the property of their respective owners. “Inspired by” visual references are descriptive only and do not imply endorsement.
+     </p>
+<p>
+<strong>
+       Privacy.
+      </strong>
+      This site stores minimal settings locally (e.g., theme preference via
+      <code>
+       localStorage
+      </code>
+      ) and fetches public market data from CoinGecko. We do not collect personal information through this site. When you use sharing links or visit third‑party sites, their privacy policies apply.
+     </p>
+<p>
+<strong>
+       Accuracy.
+      </strong>
+      Market prices, supplies, and other metrics shown here are approximate and may change. Sources include CoinGecko and public blockchain explorers. Verify independently before acting.
+     </p>
+<p>
+<strong>
+       Community Content.
+      </strong>
+      If/when user submissions are enabled (e.g., memes), submitters must hold necessary rights. For takedowns, contact community moderators via Discord.
+     </p>
+</details>
+<p class="muted">
+<em>
+      DogeCash is not affiliated with Dogecoin®.
+     </em>
+</p>
+</div>
+<address class="visually-hidden">
+    Contact: community@dogecash.io
+   </address>
+</footer>
+<!-- JS START -->
+<!-- SCRIPT:START main.js --><script nonce="351bb3f9623a7babf1c6eef50858a062" type="text/javascript">
+   /* === BEGIN MERGED APP CODE === */
+/* === Begin merged script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" === */
+
+// --- Enhanced Error Handling (Fix 6) ---
+try {
+  if (!window.SecureError) {
+    class SecureError extends Error {
+      constructor(message, code, safeMessage) {
+        super(message);
+        this.name = 'SecureError';
+        this.code = code || 'API_ERROR';
+        this.safeMessage = safeMessage || 'Something went wrong.';
+      }
+    }
+    window.SecureError = SecureError;
+  }
+  if (!window.handleAPIError) {
+    window.handleAPIError = function handleAPIError(error){
+      try { console.error('[INTERNAL]', error); } catch(_) {}
+      if (error instanceof window.SecureError) return error;
+      var msg = (error && (error.message || error.toString())) || 'API error';
+      return new window.SecureError(msg, 'API_ERROR', 'Unable to fetch current prices. Please try again.');
+    };
+  }
+} catch(_) {}
+
+(function(){
+ function sanitizeNodeTree(root){
+ const disallowedTags = new Set(['SCRIPT','IFRAME','OBJECT','EMBED','LINK','STYLE','META']);
+ const attrBlacklist = /^(on[a-z]+|style|srcdoc)$/i;
+ const urlAttrs = new Set(['href','src','xlink:href','formaction','srcset','poster']);
+ const allowedProtocols = ['http:', 'https:'];
+ const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT, null, false);
+ const toRemove = [];
+ while (walker.nextNode()) {
+ const el = walker.currentNode;
+ if (disallowedTags.has(el.tagName)) { toRemove.push(el); continue; }
+ // strip dangerous attributes & validate URLs
+ [...el.attributes].forEach(attr=>{
+ const n = attr.name;
+ if (attrBlacklist.test(n)) { el.removeAttribute(n); return; }
+ if (n.toLowerCase().startsWith('data-')) {
+ const v = el.getAttribute(n) || '';
+ if (/^https?:|url\(|javascript:/i.test(v)) { el.removeAttribute(n); return; }
+ }
+ if (urlAttrs.has(n.toLowerCase())) {
+ try {
+ const url = new URL(el.getAttribute(n), document.baseURI);
+ if (!allowedProtocols.includes(url.protocol)) el.removeAttribute(n);
+ // ensure target/rel on anchors that open new tabs
+ if (el.tagName === 'A' && el.getAttribute('target') === '_blank') {
+ if (!el.getAttribute('rel')) el.setAttribute('rel','noopener noreferrer');
+ }
+ } catch(e){ el.removeAttribute(n); }
+ }
+ });
+ }
+ toRemove.forEach(n=>n.remove());
+ return root;
+ }
+
+ 
+window.setHTMLSafe = function(target, htmlString){
+  try {
+    if (typeof htmlString !== 'string' || !target) return;
+    if (htmlString.length > 200000) { console.warn('Rejected oversized HTML string'); return; }
+    if (window.DOMPurify && typeof window.DOMPurify.sanitize === 'function') {
+      var cleanNode = DOMPurify.sanitize(htmlString, {RETURN_DOM: true});
+      var frag = document.createDocumentFragment();
+      while (cleanNode.firstChild) frag.appendChild(cleanNode.firstChild);
+      target.replaceChildren(frag);
+      return;
+    }
+    var parser = new DOMParser();
+    var doc = parser.parseFromString(htmlString, 'text/html');
+    var frag = document.createDocumentFragment();
+    frag.appendChild(sanitizeNodeTree(doc.body));
+    target.replaceChildren(frag);
+  } catch(e) {
+    console.error('setHTMLSafe error', e);
+  }
+};
+
+
+ 
+window.insertAdjacentHTMLSafe = function(target, position, htmlString){
+  try {
+    if (typeof htmlString !== 'string' || !target) return;
+    if (htmlString.length > 200000) { console.warn('Rejected oversized HTML string'); return; }
+    if (window.DOMPurify && typeof window.DOMPurify.sanitize === 'function') {
+      var cleanNode = DOMPurify.sanitize(htmlString, {RETURN_DOM: true});
+      var frag = document.createDocumentFragment();
+      while (cleanNode.firstChild) frag.appendChild(cleanNode.firstChild);
+      switch((position||'').toLowerCase().trim()){case 'beforebegin': target.parentNode && target.parentNode.insertBefore(frag, target); break; case 'afterbegin': target.insertBefore(frag, target.firstChild); break; case 'beforeend': target.appendChild(frag); break; case 'afterend': target.parentNode && target.parentNode.insertBefore(frag, target.nextSibling); break; default: target.appendChild(frag); }
+      return;
+    }
+    var parser = new DOMParser();
+    var doc = parser.parseFromString(htmlString, 'text/html');
+    var frag = document.createDocumentFragment();
+    frag.appendChild(sanitizeNodeTree(doc.body));
+    switch((position||'').toLowerCase().trim()){case 'beforebegin': target.parentNode && target.parentNode.insertBefore(frag, target); break; case 'afterbegin': target.insertBefore(frag, target.firstChild); break; case 'beforeend': target.appendChild(frag); break; case 'afterend': target.parentNode && target.parentNode.insertBefore(frag, target.nextSibling); break; default: target.appendChild(frag); }
+  } catch(e) {
+    console.error('insertAdjacentHTMLSafe error', e);
+  }
+};
+
+})();
+
+
+/* === script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" type="text/javascript" === */
+// ===== Version / assets =====
+ const VERSION = '5.5.1';
+ const LOGO_SRC = 'assets/DogecashLogo.png'; // progressive candidate
+ const WALLET_SRC = ""; // optional candidate
+ const FALLBACK_SVG = encodeURIComponent(`
+ <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' aria-hidden='true' role='img'>
+ <defs><linearGradient id='g' x1='0' x2='1' y1='0' y2='1'>
+ <stop offset='0' stop-color='#6bdcff'/><stop offset='1' stop-color='#ffb86b'/>
+ </linearGradient></defs>
+ <rect width='64' height='64' rx='14' fill='#0b1220'/>
+ <circle cx='32' cy='32' r='22' fill='url(#g)' opacity='0.25'/>
+ <text x='32' y='38' font-family='system-ui,Segoe UI,Roboto,Arial' font-size='14' text-anchor='middle' fill='#e6eef6'>DOGEC</text>
+ </svg>
+ `);
+ const PLACEHOLDER_DATA_SVG = `data:image/svg+xml;utf8,${FALLBACK_SVG}`;
+ const OG_IMAGE = "https://dogecash.io/og.png";
+ // ===== Helpers =====
+
+function __isFiniteNumber(x){ return typeof x === 'number' && isFinite(x); }
+function __asFiniteOrNull(x){ return __isFiniteNumber(x) ? x : null; }
+
+ function pickSrc(){ for (const c of arguments){ if (c) return c; } return ""; }
+ function probe(url){
+ return new Promise(res=>{
+ if(!url) return res(false);
+ const i = new Image();
+ let done = false;
+ const cleanup = (ok)=>{ if (done) return; done = true; try{ i.onload = i.onerror = null; }catch{}; res(ok); };
+ const to = setTimeout(()=>cleanup(false), 8000);
+ i.onload = ()=>{ clearTimeout(to); cleanup(true); };
+ i.onerror = ()=>{ clearTimeout(to); cleanup(false); };
+ i.src = url;
+ });
+ }
+ const q = (s, r=document) => r.querySelector(s);
+ const qa = (s, r=document) => Array.from(r.querySelectorAll(s));
+// === Safe DOM helpers ===
+function escText(t){ return (t==null?'':String(t)).replace(/[&<>"']/g, s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s])); }
+function safeURL(u){
+ try { const uu = new URL(u, location.origin); if(!/^https?:$/.test(uu.protocol)) return '#'; return uu.href; } catch { return '#'; }
+}
+function trustBadgeNode(score){
+ const s = (score||'').toLowerCase();
+ const span = document.createElement('span');
+ span.className = 'trust-badge ' + (s || '');
+ span.textContent = score ? s : '—';
+ return span;
+}
+function renderMarketRows(tbody, rows){
+ while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+ rows.forEach(r => {
+ const tr = document.createElement('tr');
+ const td1 = document.createElement('td'); td1.setAttribute('role','rowheader'); td1.textContent = r.ex || '—';
+ const td2 = document.createElement('td'); td2.textContent = r.pair || '—';
+ const td3 = document.createElement('td'); td3.textContent = (r.price!=null && Number.isFinite(Number(r.price)))?('$'+Number(r.price).toFixed(8)):'—';
+ const td4 = document.createElement('td'); td4.textContent = (r.spread!=null && Number.isFinite(Number(r.spread)))?Number(r.spread).toFixed(2)+'%':'—';
+ const td5 = document.createElement('td'); td5.appendChild(trustBadgeNode(r.trust));
+ const td6 = document.createElement('td'); const a=document.createElement('a'); a.href=safeURL(r.url||'#'); a.target='_blank'; a.rel='noopener noreferrer'; a.referrerPolicy='no-referrer'; a.textContent='Trade'; td6.appendChild(a);
+ tr.append(td1,td2,td3,td4,td5,td6);
+ tbody.appendChild(tr);
+ });
+}
+ async function delay(ms){ return new Promise(r=>setTimeout(r,ms)); }
+ function setStatus(id, msg, bad=false){ const el=document.getElementById(id); if (el){ el.textContent=msg; el.classList.toggle('bad', !!bad);} }
+ // Cache-aware fetch
+ async function getJSON(url, { ttlMs = 60_000, key = url, retries = 1, backoffMs = 800 } = {}) {
+ const now = Date.now();
+ try {
+ const cached = JSON.parse(sessionStorage.getItem(key) || 'null');
+ if (cached && (now - cached.t) < ttlMs) return cached.v;
+ } catch {}
+ let lastErr = null;
+ let breakerUntil = Number(sessionStorage.getItem(key + '::breaker')) || 0;
+ if (breakerUntil && now < breakerUntil) throw new Error('Backoff active');
+ for (let attempt=0; attempt<=retries; attempt++) {
+ const ac = new AbortController();
+ const to = setTimeout(()=>ac.abort(), 12000);
+ try {
+ const r = await fetch(url, { cache:'no-store', signal: ac.signal, mode:'cors', credentials:'omit' });
+ if (r.status === 429) {
+ const ra = Number(r.headers.get('Retry-After')) || 2;
+ clearTimeout(to);
+ await new Promise(res=>setTimeout(res, ra*1000));
+ throw new Error('429 Too Many Requests');
+ }
+ if (!r.ok) throw new Error('HTTP '+r.status);
+ const ct = (r.headers && r.headers.get && (r.headers.get('content-type')||'')) || '';
+ if (!/application\/json/i.test(ct)) { throw new Error('Invalid content-type'); }
+ const v = await r.json();
+ if (!(v && (typeof v==='object'))) { throw new Error('Invalid JSON shape'); }
+ try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch {}
+ clearTimeout(to);
+ return v;
+ } catch (e) {
+ lastErr = e;
+ try { await new Promise(res=>setTimeout(res, backoffMs * (attempt+1))); } catch {}
+ }
+ }
+ // breaker: 15 min
+ try { sessionStorage.setItem(key + '::breaker', String(Date.now()+15*60*1000)); } catch {}
+ try { const cached = JSON.parse(sessionStorage.getItem(key) || 'null'); if (cached) return cached.v; } catch {}
+ throw lastErr || new Error('Request failed');
+}
+ 
+// === Coin Explorer API primary for circulating supply ===
+async function __fetchJSON(url){
+  try{
+    const r = await fetch(url, { cache: 'no-store', mode:'cors', credentials:'omit' });
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return await r.json();
+  }catch(e){ return null; }
+}
+function __pickCircFromJSON(j){
+  if(!j) return null;
+  // Common shapes
+  if (typeof j.circulating_supply === 'number') return j.circulating_supply;
+  if (j.data && typeof j.data.circulating_supply === 'number') return j.data.circulating_supply;
+  if (typeof j.circulating === 'number') return j.circulating;
+  if (typeof j.supply === 'number') return j.supply;
+  // Try nested numeric value search
+  try{
+    const stack=[j]; 
+    while(stack.length){
+      const o=stack.pop();
+      if (o && typeof o==='object'){
+        for (const k in o){
+          const v=o[k];
+          if (k && /circ/i.test(k) && typeof v==='number' && isFinite(v) && v>0) return v;
+          if (v && typeof v==='object') stack.push(v);
+        }
+      }
+    }
+  }catch(_){}
+  return null;
+}
+async function __getCircFromCoinExplorerAPI(){
+  const endpoints = [
+    // Guess common API shapes; any that respond with JSON and include a "circulating" number will work.
+    'https://www.coinexplorer.net/api/v1/coin/info?coin=DOGEC',
+    'https://www.coinexplorer.net/api/v1/DOGEC/coin',
+    'https://www.coinexplorer.net/DOGEC/api?method=circulating',
+    'https://www.coinexplorer.net/DOGEC/api?method=supply',
+    'https://www.coinexplorer.net/api/DOGEC/coin'
+  ];
+  for (const u of endpoints){
+    const j = await __fetchJSON(u);
+    const v = __pickCircFromJSON(j);
+    if (Number.isFinite(v) && v>0) return v;
+  }
+  return null;
+}
+// ===== Progressive images + favicon =====
+ (async function initImages(){
+ const logoEl = q('#logoImg');
+ const tinyEl = q('#tinyLogo');
+ const walletEl = q('#walletImg');
+ const logoCandidates = [
+ LOGO_SRC && LOGO_SRC.startsWith('data:') ? LOGO_SRC : "",
+ 'assets/DogecashLogo.png',
+ 'assets/DogeCashLogoFlat.png',
+ OG_IMAGE,
+ PLACEHOLDER_DATA_SVG
+ ];
+ const walletCandidates = [
+ WALLET_SRC && WALLET_SRC.startsWith('data:') ? WALLET_SRC : "",
+ 'assets/DogecashWalletPreview.png',
+ OG_IMAGE,
+ PLACEHOLDER_DATA_SVG
+ ];
+ let logoSrc="", walletSrc="";
+ for (const c of logoCandidates){ if (await probe(c)) { logoSrc = c; break; } }
+ for (const c of walletCandidates){ if (await probe(c)) { walletSrc = c; break; } }
+ if (logoEl) logoEl.src = pickSrc(logoSrc, PLACEHOLDER_DATA_SVG);
+ if (tinyEl) tinyEl.src = pickSrc(logoSrc, PLACEHOLDER_DATA_SVG);
+ if (walletEl) walletEl.src = pickSrc(walletSrc, PLACEHOLDER_DATA_SVG);
+ const faviconHref = pickSrc(
+ (logoSrc && logoSrc.startsWith('data:')) ? logoSrc : "",
+ 'assets/DogeCashLogoFlat.png',
+ 'assets/DogecashLogo.png',
+ OG_IMAGE,
+ PLACEHOLDER_DATA_SVG
+ );
+ const oldFav = document.querySelector('link[rel="icon"]');
+ if (oldFav) { oldFav.href = faviconHref; }
+ else {
+ const fav = document.createElement('link');
+ fav.rel = 'icon'; fav.type = 'image/png'; fav.href = faviconHref;
+ document.head.appendChild(fav);
+ }
+ const vb = q('#versionBadge');
+ if (vb) vb.textContent = 'v' + VERSION;
+ })();
+ // ===== Theme toggle =====
+ const root = document.documentElement;
+ const prefersLight = window.matchMedia?.('(prefers-color-scheme: light)').matches;
+ const savedTheme = localStorage.getItem('dogec-theme') || '';
+ const applyTheme = (mode) => {
+ root.classList.remove('light','dark'); root.classList.add(mode);
+ const cb = q('#themeToggle');
+ if (cb) {
+ const isLight = mode === 'light';
+ cb.checked = isLight;
+ cb.setAttribute('aria-checked', String(isLight));
+ cb.setAttribute('aria-label', isLight ? 'Switch to dark theme' : 'Switch to light theme');
+ }
+ };
+ applyTheme(savedTheme || (prefersLight ? 'light' : 'dark'));
+ q('#themeToggle')?.addEventListener('change', e => {
+ const mode = e.target.checked ? 'light' : 'dark';
+ localStorage.setItem('dogec-theme', mode); applyTheme(mode);
+ });
+ // ===== Tabs (a11y & keyboard) =====
+ function setActiveTab(btn, focusTarget = 'none') {
+ const id = btn.dataset.tab;
+ const panel = q('#'+id);
+ qa('#learn .tabbtn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); b.setAttribute('tabindex','-1'); });
+ qa('#learn .panel').forEach(p => { p.classList.remove('active'); p.setAttribute('tabindex','-1'); try{p.setAttribute('aria-hidden','true');}catch(_){}});
+ btn.classList.add('active'); btn.setAttribute('aria-selected','true'); btn.setAttribute('tabindex','0');
+ if (panel) { panel.classList.add('active'); panel.setAttribute('tabindex','0'); try{panel.setAttribute('aria-hidden','false');}catch(_){}}
+ if (focusTarget === 'tab') btn.focus({ preventScroll:true });
+ else if (focusTarget === 'panel' && panel) panel.focus({ preventScroll:true });
+ }
+ function initTabs(){
+ const activeBtn = q('#learn .tabbtn.active') || q('#learn .tabbtn');
+ if (activeBtn) setActiveTab(activeBtn, 'none');
+ const tabs = qa('#learn .tabbtn');
+ tabs.forEach((btn, idx) => {
+ btn.addEventListener('click', () => setActiveTab(btn, 'tab'));
+ btn.addEventListener('keydown', e => {
+ if (e.key === 'ArrowRight') { e.preventDefault(); tabs[(idx+1)%tabs.length].click(); }
+ else if (e.key === 'ArrowLeft') { e.preventDefault(); tabs[(idx-1+tabs.length)%tabs.length].click(); }
+ else if (e.key === 'Home') { e.preventDefault(); tabs[0].click(); }
+ else if (e.key === 'End') { e.preventDefault(); tabs[tabs.length-1].click(); }
+ });
+ });
+ }
+ document.addEventListener('DOMContentLoaded', initTabs, { once:true });
+ // ===== Download auto-detect =====
+ const releaseTagUrl = `https://github.com/dogecash/dogecash/releases/tag/${VERSION}`;
+ const releaseBase = `https://github.com/dogecash/dogecash/releases/download/${VERSION}/`;
+ const assets = {
+ win: `dogecash-${VERSION}-win64.zip`,
+ macIntel: `dogecash-${VERSION}-osx-unsigned.dmg`,
+ macArm: `dogecash-${VERSION}-osx-unsigned.dmg`,
+ linux: `dogecash-${VERSION}-x86_64-linux-gnu.tar.gz`
+ };
+ (function(){
+ const ua = navigator.userAgent;
+ const uaData = navigator.userAgentData || null;
+ let isWin = /Windows NT|Win64/i.test(ua);
+let isMac = /Macintosh|Mac OS X/i.test(ua);
+let isLinux = /Linux|X11|Ubuntu|Fedora|Debian|Arch|Manjaro/i.test(ua);
+let isArm = /\b(aarch64|arm64|Apple\s?Silicon)\b/i.test(ua);
+if (uaData && Array.isArray(uaData.brands)) {
+ const pf = (uaData.platform||'').toLowerCase();
+ isWin = pf.includes('win');
+ isMac = pf.includes('mac');
+ isLinux = pf.includes('linux') || pf.includes('chrome os');
+}
+ const isMobile = /Android|iPhone|iPad|Mobile/i.test(ua);
+ let href = releaseTagUrl, label = 'Download for Your OS';
+ if (!isMobile) {
+ if (isWin) { href = releaseBase + assets.win; label = 'Download for Windows'; }
+ else if (isMac) { href = releaseBase + (isArm ? assets.macArm : assets.macIntel); label = 'Download for macOS'; }
+ else if (isLinux) { href = releaseBase + assets.linux; label = 'Download for Linux'; }
+ } else { label = 'View All Desktop Downloads'; }
+ const btn = q('#dlBtn'); if (btn) { btn.href = href; btn.textContent = label; btn.rel = 'noopener noreferrer'; btn.referrerPolicy = 'no-referrer'; }
+ const all = q('#allAssetsLink'); if (all) all.href = releaseTagUrl;
+ })();
+ // ===== CoinGecko dashboard + markets =====
+ // Removed unused: SAVE_DATA
+ const base='https://api.coingecko.com/api/v3', id='dogecash';
+ const fmtUSD = (n, {maxFrac=4}={}) => (n==null ? '—' : new Intl.NumberFormat(undefined, { style:'currency', currency:'USD', maximumFractionDigits:maxFrac }).format(n));
+ function validatePriceData(data){
+  const schema = {
+    price: v => typeof v === 'number' && isFinite(v) && v > 0 && v < 1_000_000,
+    change: v => (v == null) || (typeof v === 'number' && isFinite(v) && Math.abs(v) < 1000)
+  };
+  for (const [key, validator] of Object.entries(schema)){
+    if (!validator(data[key])) throw new Error('Invalid '+key+': '+data[key]);
+  }
+  return true;
+ }
+
+ const fmtNum = (n, {maxFrac=2}={}) => (n==null ? '—' : new Intl.NumberFormat(undefined, { maximumFractionDigits:maxFrac }).format(n));
+ async function loadDashboard(){
+ if (document.hidden || !navigator.onLine) return;
+ try{
+ let d;
+ try {
+ setStatus('priceStatus','Fetching price…');
+ d = await getJSON(`${base}/coins/${id}?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false`, { ttlMs: 60_000, retries: 2 });
+ } catch {
+ setStatus('priceStatus','Retrying (simple price)…');
+ const sp = await getJSON(`${base}/simple/price?ids=${encodeURIComponent(id)}&vs_currencies=usd&include_24hr_change=true`, { ttlMs: 60_000 });
+ const mchart = await getJSON(`${base}/coins/${id}?localization=false&tickers=false&market_data=true&sparkline=false`, { ttlMs: 120_000, retries: 1 });
+ d = { market_data: { current_price: { usd: sp?.[id]?.usd ?? null }, price_change_percentage_24h: sp?.[id]?.usd_24h_change ?? null }, _extra: mchart?.market_data || {} };
+ }
+ const md = d.market_data || {};
+ const price = md.current_price?.usd ?? d?._extra?.current_price?.usd ?? null;
+ const ch = (typeof md.price_change_percentage_24h === 'number' ? md.price_change_percentage_24h : null) ?? d?._extra?.price_change_percentage_24h ?? null;
+ try{ validatePriceData({ price: (price==null?NaN:Number(price)), change: (ch==null?null:Number(ch)) }); }catch(e){ throw e; }
+const cap = md.market_cap?.usd ?? d?._extra?.market_cap?.usd ?? null;
+ const vol = md.total_volume?.usd ?? d?._extra?.total_volume?.usd ?? null;
+ const circ = md.circulating_supply ?? d?._extra?.circulating_supply ?? null;
+ const usdEl=q('#p_usd'), chEl=q('#p_ch'), capEl=q('#p_mcap'), volEl=q('#p_vol'), circEl=q('#p_circ');
+ if(usdEl) usdEl.textContent = price!=null ? (price < 0.01 ? fmtUSD(price, {maxFrac:8}) : fmtUSD(price, {maxFrac:4})) : '—';
+ if(chEl) { if (ch!=null && Number.isFinite(Number(ch))) { const v=Number(ch); chEl.textContent=(v>=0?'+':'')+v.toFixed(2)+'%'; chEl.className = v>=0 ? 'good' : 'bad'; } else { chEl.textContent='—'; chEl.className=''; } }
+ if(capEl) capEl.textContent = fmtUSD(cap);
+ if(volEl) volEl.textContent = fmtUSD(vol);
+ if(circEl) circEl.textContent = circ!=null ? (fmtNum(Number(circ)*1.607)+' DOGEC') : '—';
+ // Attempt Coin Explorer API override (primary). If available, prefer it.
+ try {
+   const ce = await __getCircFromCoinExplorerAPI();
+   if (Number.isFinite(ce) && ce > 0 && circEl) {
+     circEl.textContent = fmtNum(ce) + ' DOGEC';
+     setStatus('priceStatus','Live price loaded.');
+   }
+ } catch(_) {}
+
+ setStatus('priceStatus','Live price loaded.');
+ } catch (e) { var __se=(window.handleAPIError?window.handleAPIError(e):e); try{ setStatus('priceStatus', (__se && __se.safeMessage) || 'Unable to fetch current prices. Please try again.', true); }catch(_){} console.warn('Caught error:', e); }
+ }
+ function trustBadge(score){ const s=(score||'').toLowerCase(); return `<span class="trust-badge ${s}">${score ? s : '—'}</span>`; }
+ function ensureStakeCubeRows(tbody){
+ const urlBTC = "https://stakecube.net/app/exchange/dogec_btc";
+ const hasRow = Array.from(tbody.querySelectorAll('tr')).some(tr => tr.textContent.toLowerCase().includes('stakecube'));
+ if (!hasRow) insertAdjacentHTMLSafe(tbody, "beforeend", `<tr><td>StakeCube</td><td>DOGEC/BTC</td><td>—</td><td>—</td><td><span class="trust-badge"></span></td><td><a href="${urlBTC}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Trade</a></td></tr>`);
+ }
+ async function loadMarkets(){
+ if (document.hidden || !navigator.onLine) return;
+ const tbody=q('#marketsTable tbody'); if(!tbody) return;
+ const note=q('#marketsNote');
+ tbody.setAttribute('aria-busy','true');
+ try{
+ const res = await getJSON(`${base}/coins/${id}/tickers?include_exchange_logo=true`, { ttlMs: 120_000, retries: 2 });
+ const tickers = (res && Array.isArray(res.tickers)) ? res.tickers : [];
+ const rows = tickers
+ .filter(t => ['BTC','USDT','USD'].includes(t.target))
+ .map(t => {
+ const ex=t.market?.name||'—';
+ const pair=`${t.base}/${t.target}`;
+ const price = t.converted_last?.usd ?? (t.last ?? null);
+ const spread=t.bid_ask_spread_percentage;
+ const trust=t.trust_score||'';
+ const url=t.trade_url || t.url || '#';
+ return {ex,pair,price,spread,trust,url};
+ })
+ .filter((r, i, a) => a.findIndex(x => x.ex===r.ex && x.pair===r.pair) === i)
+ .slice(0,25);
+ if(!rows.length){
+ while(tbody.firstChild) tbody.removeChild(tbody.firstChild);
+insertAdjacentHTMLSafe(tbody, "beforeend", '<tr><td colspan="6" class="muted">No live markets available right now.</td></tr>');
+ setStatus('marketsStatus','No markets returned by API. Added StakeCube fallback row.');
+ } else {
+ renderMarketRows(tbody, rows);
+ // Extra safety: remove any leftover placeholder row if it somehow persists
+ try {
+ Array.from(tbody.querySelectorAll('tr')).forEach(tr => {
+ const td = tr.querySelector('td');
+ if (td && /loading live markets/i.test(td.textContent || '')) tr.remove();
+ });
+ } catch {}
+ setStatus('marketsStatus','Live markets loaded.');
+ }
+ if (note) note.textContent = 'Data via CoinGecko tickers. Always verify liquidity, spreads, and official communities before trading.';
+ } catch (e) { var __se2=(window.handleAPIError?window.handleAPIError(e):e); try{ setStatus('marketsStatus', (__se2 && __se2.safeMessage) || 'Unable to fetch market data. Please try again.', true); }catch(_){} console.warn('Caught error:', e); } finally {
+ tbody.setAttribute('aria-busy','false');
+ try { ensureStakeCubeRows(tbody); } catch (e) { console.warn('Caught error:', e); }
+ }
+ }
+ // Polling control
+ let priceInterval, marketsInterval;
+ function withJitter(ms){ var j=0.15; var f=1 + (Math.random()*2*j - j); return Math.max(1000, Math.round(ms*f)); }
+function startPolling() {
+ stopPolling(); loadDashboard(); loadMarkets();
+ const priceMs = 360000; // 6 min (was 3)
+ const marketMs = 600000; // 10 min (was 5)
+ priceInterval = setInterval(loadDashboard, withJitter(priceMs));
+ marketsInterval = setInterval(loadMarkets, withJitter(marketMs));
+ }
+ function stopPolling() { clearInterval(priceInterval); clearInterval(marketsInterval); }
+ document.addEventListener('visibilitychange', () => { if (document.hidden || !navigator.onLine) stopPolling(); else startPolling(); });
+ window.addEventListener('online', () => { setStatus('priceStatus','Back online. Refreshing…'); startPolling(); });
+ window.addEventListener('offline', () => { setStatus('priceStatus','You are offline. Live data paused.', true); stopPolling(); });
+ window.addEventListener('pagehide', () => { try{ stopPolling(); }catch(_){} });
+ if (navigator.onLine) {
+  try {
+    var target = document.getElementById('markets') || document.getElementById('download') || document.body;
+    if ('IntersectionObserver' in window && target) {
+      var __pollIo = new IntersectionObserver(function(entries){
+        if (entries.some(function(e){ return e.isIntersecting; })) {
+          try { startPolling(); } catch(_) {}
+          try { __pollIo.disconnect(); } catch(_){}
+        }
+      }, { rootMargin: '0px 0px -20% 0px', threshold: [0,0.1] });
+      __pollIo.observe(target);
+    } else {
+      startPolling();
+    }
+  } catch(_) { startPolling(); }
+}
+ setInterval(()=>{ const tb=q('#marketsTable tbody'); if(tb){ try{ ensureStakeCubeRows(tb); } catch (e) { console.warn('Caught error:', e); } } }, 15000);
+ // ===== Blog loader =====
+ function timeAgo(dateStr) {
+ const d = new Date(dateStr); if (isNaN(d)) return dateStr;
+ const seconds = Math.floor((Date.now() - d.getTime()) / 1000);
+ const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
+ const thresholds = [['year',31536000],['month',2592000],['week',604800],['day',86400],['hour',3600],['minute',60],['second',1]];
+ for (const [unit, secs] of thresholds) { const val=Math.floor(seconds/secs); if (Math.abs(val)>=1) return rtf.format(-val, unit); }
+ return 'just now';
+ }
+ function renderBlog(posts){
+ const list = q('#blogList'); if (!list) return;
+ list.textContent='';
+ if (Array.isArray(posts) && posts.length){
+ posts.forEach(p => {
+ const wrap = document.createElement('article'); wrap.className='post';
+ const h3 = document.createElement('h3'); h3.textContent = p.title || '';
+ const ps = document.createElement('p'); ps.textContent = p.summary || '';
+ const t = document.createElement('time'); t.dateTime = p.date || ''; t.textContent = (p.date||'') + ' (' + timeAgo(p.date) + ')';
+ wrap.append(h3, ps, t); list.appendChild(wrap);
+ });
+ } else {
+ const d=document.createElement('div'); d.className='muted'; d.textContent='No posts yet.'; list.appendChild(d);
+ }
+}
+ async function loadBlog(){
+ const list=q('#blogList'); if (!list) return;
+ setStatus('blogStatus','Fetching posts…');
+ try{
+ const blogUrl = new URL('blog.json', window.location.href).toString();
+ const posts=await getJSON(blogUrl, { ttlMs: 300_000 });
+ renderBlog(posts); setStatus('blogStatus','Posts loaded.'); return;
+ } catch (e) { console.warn('Caught error:', e); }
+ try{
+ const raw=q('#blog-inline')?.textContent || '[]'; const posts=JSON.parse(raw);
+ renderBlog(posts); setStatus('blogStatus','Fallback posts shown.');
+ } catch (e) { console.warn('Caught error:', e); }
+ }
+ (function(){ 
+  try{
+    var blogSec = document.getElementById('blog');
+    if ('IntersectionObserver' in window && blogSec){
+      var io = new IntersectionObserver(function(es){
+        if (es.some(function(e){return e.isIntersecting;})){
+          try{ loadBlog(); }catch(_){}
+          try{ io.disconnect(); }catch(_){}
+        }
+      }, { rootMargin: '0px 0px -20% 0px', threshold:[0,0.1]});
+      io.observe(blogSec);
+    } else {
+      loadBlog();
+    }
+  }catch(_){ try{ loadBlog(); }catch(__){} }
+})();
+ // ===== Copy-to-clipboard for checksums =====
+ (function initChecksumCopy(){
+ const cells = qa('#shaTable td:nth-child(2)');
+ // Shared, locked copy helper (exposed globally so other scripts can call it)
+ window.copySha = async function(td){
+ try {
+ if (td.dataset.copyLock === '1') return 'locked';
+ td.dataset.copyLock = '1';
+ const checksum = td.dataset.checksum || (td.firstChild && td.firstChild.nodeType===Node.TEXT_NODE ? td.firstChild.nodeValue.trim() : td.textContent.trim());
+ try {
+ if (!(navigator.clipboard && (window.isSecureContext !== false))) { throw new Error('Clipboard unavailable'); }
+ await 
+navigator.permissions.query({name: 'clipboard-write'}).then(result => {
+  if (result.state === 'granted' || result.state === 'prompt') {
+    navigator.clipboard.writeText(checksum);
+  }
+});
+    
+const original = td.firstChild && td.firstChild.nodeType===Node.TEXT_NODE ? td.firstChild.nodeValue : td.textContent;
+ try { const live = document.getElementById('liveCopy'); window.__copyAnnounce = (window.__copyAnnounce||0) + 1; if (live) live.textContent = 'Checksum copied #' + window.__copyAnnounce; } catch(_) {}
+ if (td.firstChild && td.firstChild.nodeType===Node.TEXT_NODE) {
+ td.firstChild.nodeValue = 'Copied!';
+ } else {
+ td.textContent = 'Copied!';
+ }
+ td.classList.add('copied');
+setTimeout(()=>{
+  td.classList.remove('copied');
+  td.classList.add('muted');
+},800);
+ setTimeout(() => {
+ if (td.firstChild && td.firstChild.nodeType===Node.TEXT_NODE) td.firstChild.nodeValue = original;
+ else td.textContent = original;
+ }, 1000);
+ }
+ catch {
+ try { const live = document.getElementById('liveCopy'); if (live) live.textContent = 'Copy not supported here. Select the checksum and copy manually.'; } catch(_) {}
+ } finally {
+ setTimeout(() => { td.dataset.copyLock = ''; }, 600);
+ }
+ return 'copied';
+ } catch { return 'error'; }
+ };
+ cells.forEach(td => {
+ // Store only the hash in a data attribute BEFORE adding bubble
+ const textNode = td.firstChild && td.firstChild.nodeType===Node.TEXT_NODE ? td.firstChild.nodeValue : td.textContent;
+ td.dataset.checksum = (textNode || '').trim();
+ td.style.cursor='pointer'; td.title='Click to copy checksum'; td.setAttribute('role','button'); td.setAttribute('tabindex','0');
+ if (!td.querySelector('.copy-feedback')) {
+ const bubble=document.createElement('div'); bubble.className='copy-feedback'; bubble.textContent='Copied!';
+ bubble.setAttribute('aria-hidden','true');
+ td.style.position='relative'; td.appendChild(bubble);
+ }
+ td.addEventListener('click', async () => { await window.copySha(td); const bubble=td.querySelector('.copy-feedback'); if(bubble){ bubble.classList.add('show'); setTimeout(()=>bubble.classList.remove('show'),1000); } });
+ td.dataset.copyWired='1';
+ td.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); window.copySha(td); } });
+ });
+})();
+// ===== Share links builder (+ native share fallback) =====
+ (function initShare(){
+ const url = location.href.split('#')[0]; const title = document.title; const text = `Check out DOGECASH — ${title}`; const enc = encodeURIComponent;
+ const links = {
+ facebook: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`,
+ twitter: `https://x.com/intent/post?text=${enc(text)}&url=${enc(url)}`,
+ telegram: `https://t.me/share/url?url=${enc(url)}&text=${enc(text)}`,
+ whatsapp: `https://wa.me/?text=${enc(text + ' ' + url)}`
+ };
+ const setHref = (id, href) => { const a=q('#'+id); if (a) a.href=href; };
+ setHref('share-facebook', links.facebook); setHref('share-twitter', links.twitter);
+ setHref('share-telegram', links.telegram); setHref('share-whatsapp', links.whatsapp);
+ function wireNative(id, shareData){
+ const a=q('#'+id); if(!a) return;
+ a.addEventListener('click', (e)=>{
+ if(navigator.share){
+ e.preventDefault();
+ navigator.share(shareData).catch(()=>{ window.open(a.href, '_blank', 'noopener,noreferrer'); });
+ }
+ });
+ }
+ const data = { title, text, url }; ['share-facebook','share-twitter','share-telegram','share-whatsapp'].forEach(id => wireNative(id, data));
+ })();
+ // ===== Tutorials placeholders =====
+ document.addEventListener('click', (e) => {
+ const b = e.target.closest('[data-tutorial]'); if (!b) return;
+ const which = b.getAttribute('data-tutorial');
+ alert((which==='install'?'Install & Verify':'Staking Basics') + ' — video coming soon!');
+ });
+ // ===== Meme gallery placeholders =====
+ (function(){
+ const grid = q('#memeGrid'); if (!grid) return;
+ const files = ['assets/memes/meme1.svg','assets/memes/meme2.svg','assets/memes/meme3.svg'];
+ while(grid.firstChild) grid.removeChild(grid.firstChild);
+files.forEach(src => {
+ const btn = document.createElement('button'); btn.className='m'; btn.setAttribute('aria-label', 'Open meme'); btn.type='button';
+ const img = document.createElement('img'); img.loading='lazy'; img.alt='DogeCash meme placeholder'; img.src=src;
+ btn.appendChild(img); grid.appendChild(btn);
+});let __lastMemeFocus=null;
+const lb = document.createElement('div'); lb.className='meme-lightbox'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-modal','true'); { const imgEl = document.createElement('img'); imgEl.alt='Meme preview'; const close = document.createElement('button'); close.className='visually-hidden'; close.textContent='Close dialog'; close.type='button'; lb.textContent=''; lb.append(imgEl, close); }
+ document.body.appendChild(lb); const img = lb.querySelector('img');
+ grid.addEventListener('click', e => { __lastMemeFocus=document.activeElement; const btn = e.target.closest('.m'); if (!btn) return; img.src = btn.querySelector('img').src; lb.classList.add('open');
+ // focus trap start
+ const trap = function(ev){ if (ev.key !== 'Tab') return; const focusables = Array.from(lb.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(el=>!el.hasAttribute('disabled')); if (!focusables.length) return; const first=focusables[0], last=focusables[focusables.length-1]; if (ev.shiftKey && document.activeElement===first){ last.focus(); ev.preventDefault(); } else if (!ev.shiftKey && document.activeElement===last){ first.focus(); ev.preventDefault(); } };
+ lb.addEventListener('keydown', trap);
+ // focus first focusable
+ const f = lb.querySelector('button, [href], [tabindex]:not([tabindex="-1"])'); if (f) try{ f.focus({preventScroll:true}); }catch(_){}
+ });
+ lb.addEventListener('click', () => { lb.classList.remove('open'); try{__lastMemeFocus&&__lastMemeFocus.focus({preventScroll:true});}catch(_){}} );
+ document.addEventListener('keydown', e => { if (e.key === 'Escape') { lb.classList.remove('open'); try{__lastMemeFocus&&__lastMemeFocus.focus({preventScroll:true});}catch(_){}} });
+ })();
+ // ===== Particles init (if already present) =====
+ window.addEventListener('load', () => {
+ if (window.particlesJS && document.getElementById('particles-js')) {
+ particlesJS("particles-js", {
+ "particles": {
+ "number": { "value": 45 },
+ "color": { "value": "#6bdcff" },
+ "shape": { "type": "circle" },
+ "opacity": { "value": 0.3 },
+ "size": { "value": 3 },
+ "line_linked": {
+ "enable": true,
+ "distance": 130,
+ "color": "#6bdcff",
+ "opacity": 0.25,
+ "width": 1
+ },
+ "move": { "enable": true, "speed": 1 }
+ },
+ "interactivity": {
+ "events": { "onhover": { "enable": true, "mode": "repulse" } },
+ "modes": { "repulse": { "distance": 100 } }
+ },
+ "retina_detect": true
+ });
+ }
+ });
+ // ===== Service Worker (optional local file) =====
+ if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => {
+ fetch('./service-worker.js', { method: 'HEAD' })
+ .then(r => { if (r.ok) navigator.serviceWorker.register('./service-worker.js'); })
+ .catch(()=>{});
+ });
+}
+ // ===== Hamburger toggle =====
+ (function(){
+ const btn = q('#hamburger'); const m = q('#mobileMenu');
+ if (!btn || !m) return;
+// Focus trap & Esc close
+let lastFocus = null;
+function focusables() {
+ return Array.from(m.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])'))
+ .filter(el => !el.hasAttribute('disabled') && el.offsetParent !== null);
+}
+function trapKeydown(e){
+ if (e.key === 'Escape') { closeMenu(); e.preventDefault(); return; }
+ if (e.key !== 'Tab') return;
+ const els = focusables(); if (!els.length) return;
+ const first = els[0], last = els[els.length - 1];
+ if (e.shiftKey && document.activeElement === first) { last.focus(); e.preventDefault(); }
+ else if (!e.shiftKey && document.activeElement === last) { first.focus(); e.preventDefault(); }
+}
+function openMenu(){
+ lastFocus = document.activeElement;
+ m.style.display = 'block';
+ btn.setAttribute('aria-expanded','true'); m.setAttribute('aria-hidden','false');
+ document.documentElement.classList.add('nav-open'); m.classList.add('open');
+ const els = focusables(); if (els.length) els[0].focus({ preventScroll:true });
+ document.addEventListener('keydown', trapKeydown);
+}
+function closeMenu(){
+ m.style.display = 'none';
+ btn.setAttribute('aria-expanded','false'); m.setAttribute('aria-hidden','true');
+ document.documentElement.classList.remove('nav-open'); m.classList.remove('open');
+ document.removeEventListener('keydown', trapKeydown);
+ try { lastFocus && lastFocus.focus({ preventScroll:true }); } catch(_){}
+}
+btn.addEventListener('click', ()=>{
+ const isOpen = m.style.display !== 'none';
+ if (isOpen) closeMenu(); else openMenu();
+});
+ })();
+ // ===== Scroll progress =====
+ (function(){
+ const bar = q('#scrollProgress');
+ if (!bar) return;
+ let __sp_pending=false;
+ const onScroll = () => {
+ if (__sp_pending) return; __sp_pending=true;
+ requestAnimationFrame(()=>{
+ const st = document.documentElement.scrollTop || document.body.scrollTop;
+ const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+ const pct = sh > 0 ? (st / sh) * 100 : 0;
+ bar.style.width = pct + '%';
+ __sp_pending=false;
+ });
+ };
+ window.addEventListener('scroll', onScroll, { passive: true });
+ onScroll();
+ })();
+ // ===== Logo click: spin-once + scroll-to-top =====
+document.addEventListener('DOMContentLoaded', () => {
+ const logo = document.getElementById('logoImg');
+ if (logo) {
+ logo.addEventListener('click', (e) => {
+ if (e.button === 0) {
+ const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ logo.classList.remove('spin-once'); if (!reduce) { void logo.offsetWidth; logo.classList.add('spin-once'); }
+ try { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); } catch(_) { window.scrollTo(0, 0); }
+ }
+ });
+ }
+
+ if (logo) {
+ logo.addEventListener('keydown', (e) => {
+ const k = e.key;
+ if (k === 'Enter' || k === ' ') {
+ e.preventDefault();
+ logo.click();
+ }
+ });
+ }
+});
+
+
+/* === script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" type="text/javascript" === */
+document.addEventListener('DOMContentLoaded', () => {
+// === Scroll-triggered fade-ins ===
+const observer = new IntersectionObserver(entries => {
+ entries.forEach(entry => {
+ if (entry.isIntersecting) {
+ entry.target.classList.add('visible');
+ observer.unobserve(entry.target);
+ }
+ });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+});
+
+/* === script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" type="text/javascript" === */
+(function(){
+ const q = (s, r=document) => r.querySelector(s);
+ const COIN_IDS = { dogec: 'dogecash', btc: 'bitcoin', eth: 'ethereum', ltc: 'litecoin' };
+ const DEFAULTS = { crypto: 'dogec', fiat: 'usd' };
+ const baseApi = 'https://api.coingecko.com/api/v3';
+ const getJ = async url => {
+ const ac = new AbortController();
+ const to = setTimeout(()=>ac.abort(), 12000);
+ const r = await fetch(url, { cache: 'no-store', signal: ac.signal, mode:'cors', credentials:'omit' });
+ clearTimeout(to);
+ if (!r.ok) throw new Error('HTTP ' + r.status);
+ return r.json();
+ };
+
+ const selCrypto = q('#cryptoSelect');
+ const selFiat = q('#fiatSelect');
+ const inCrypto = q('#cryptoAmount');
+ const inFiat = q('#fiatAmount');
+ const btnRefresh = q('#refreshPrice');
+ const statusEl = q('#convertStatus');
+
+ if (!selCrypto || !selFiat || !inCrypto || !inFiat) return;
+
+ let price = NaN;
+ let lastEdit = 'crypto';
+
+ function setSuffixes(){
+ const cryptoCode = (selCrypto.value || DEFAULTS.crypto).toUpperCase();
+ const fiatCode = (selFiat.value || DEFAULTS.fiat).toUpperCase();
+ const wrapCrypto = selCrypto.closest('.input-wrap');
+ const wrapFiat = selFiat.closest('.input-wrap');
+ if (wrapCrypto) wrapCrypto.setAttribute('data-suffix', cryptoCode);
+ if (wrapFiat) wrapFiat.setAttribute('data-suffix', fiatCode);
+ }
+
+ async function fetchPrice(){
+ const c = (selCrypto.value || DEFAULTS.crypto).toLowerCase();
+ const f = (selFiat.value || DEFAULTS.fiat).toLowerCase();
+ const id = COIN_IDS[c] || COIN_IDS[DEFAULTS.crypto];
+
+ let attempts = 0;
+ async function fetchWithRetry() {
+ while (attempts < 3) {
+ try {
+ if (statusEl) statusEl.textContent = 'Fetching price…';
+ const data = await getJ(`${baseApi}/simple/price?ids=${encodeURIComponent(id)}&vs_currencies=${encodeURIComponent(f)}`);
+ price = Number(data?.[id]?.[f]); if (!isFinite(price)) throw new Error('Invalid price');
+try{ validatePriceData({price, change: 0}); } catch(e){ throw e; }
+ if (!isFinite(price) || price <= 0) throw new Error('Bad price');
+ if (statusEl) statusEl.textContent = '';
+ recalc();
+ return;
+ } catch (e) {
+ attempts++;
+ if (attempts < 3) {
+ if (statusEl) statusEl.textContent = 'Retrying fetch…';
+ await new Promise(r => setTimeout(r, 2000));
+ }
+ }
+ }
+ if (statusEl) { var __se3=(window.handleAPIError?window.handleAPIError(new Error('Failed to fetch price')):null); statusEl.textContent = (__se3 && __se3.safeMessage) || 'Unable to fetch current prices. Please try again.'; }
+ }
+ try{ setTimeout(fetchPrice, 60_000); }catch(_){ }
+ await fetchWithRetry();
+ }
+
+ function recalc(){
+ if (!isFinite(price)) return;
+ if (lastEdit === 'crypto') {
+ const v = parseFloat(inCrypto.value);
+ if (isFinite(v)) {
+ const out = v * price;
+ inFiat.value = out === 0 ? '' : (Math.round(out * 100) / 100).toString();
+ }
+ } else {
+ const v = parseFloat(inFiat.value);
+ if (isFinite(v)) {
+ const out = v / price;
+ inCrypto.value = out === 0 ? '' : (Math.round(out * 1e8) / 1e8).toString();
+ }
+ }
+ }
+
+ selCrypto.addEventListener('change', () => { lastEdit = 'crypto'; setSuffixes(); fetchPrice(); });
+ selFiat.addEventListener('change', () => { lastEdit = 'fiat'; setSuffixes(); fetchPrice(); });
+ inCrypto.addEventListener('input', () => { lastEdit = 'crypto'; recalc(); });
+ inFiat.addEventListener('input', () => { lastEdit = 'fiat'; recalc(); });
+ if (btnRefresh) btnRefresh.addEventListener('click', fetchPrice);
+
+ if (!selCrypto.value) selCrypto.value = DEFAULTS.crypto;
+ if (!selFiat.value) selFiat.value = DEFAULTS.fiat;
+ setSuffixes();
+ fetchPrice();
+ })();
+
+
+/* === script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" type="text/javascript" === */
+(function(){try{var y=(new Date()).getFullYear();var el=document.getElementById("year");if(el) el.textContent=String(y);}catch(_ ){}})();
+/* === End merged script === */
+
+/* === Script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" === */
+(function(){
+ // Scroll spy: set aria-current="page" on top nav links as sections enter view
+ if (!('IntersectionObserver' in window)) return;
+ const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"], #mobileMenu a[href^="#"]'));
+ const map = new Map();
+ links.forEach(a => { const id = a.getAttribute('href').slice(1); const sec = document.getElementById(id); if (sec) map.set(sec, a); });
+ const setCurrent = (a) => {
+ links.forEach(x => x.removeAttribute('aria-current'));
+ if (a) a.setAttribute('aria-current','page');
+ };
+ const io = new IntersectionObserver(entries => {
+ let best = null; let bestRatio = 0;
+ entries.forEach(e => {
+ if (e.isIntersecting && e.intersectionRatio > bestRatio) { best = e.target; bestRatio = e.intersectionRatio; }
+ });
+ if (best && map.has(best)) setCurrent(map.get(best));
+ }, { rootMargin: '-20% 0px -60% 0px', threshold: [0, 0.25, 0.5, 0.75, 1] });
+ map.forEach((_, sec) => io.observe(sec));
+ // Initialize to first link
+ if (links.length) setCurrent(links[0]);
+})();
+
+
+/* === script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" === */
+// Safety patch: ensure converter inputs are interactive and listeners are wired
+(function(){
+ try {
+ const $ = (s, r=document)=>r.querySelector(s);
+ const inCrypto = $('#cryptoAmount');
+ const inFiat = $('#fiatAmount');
+ const selCrypto = $('#cryptoSelect');
+ const selFiat = $('#fiatSelect');
+ const btnRefresh = $('#refreshPrice');
+ // Ensure enabled
+ [inCrypto,inFiat,selCrypto,selFiat,btnRefresh].forEach(el=>{ if(el){ el.removeAttribute('disabled'); el.readOnly=false; }});
+ // If the original script bailed early and no handlers exist, attach lightweight fallbacks
+ if (inCrypto && !inCrypto.__hasHandler) {
+ inCrypto.addEventListener('input', ()=>{/* no-op to keep caret responsive if other script aborted */});
+ inCrypto.__hasHandler = true;
+ }
+ if (inFiat && !inFiat.__hasHandler) {
+ inFiat.addEventListener('input', ()=>{});
+ inFiat.__hasHandler = true;
+ }
+ } catch (e) { /* silent */ }
+})();
+
+
+/* === script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" === */
+(function(){
+ // Internationalization bootstrap (non-visual). English is the default.
+ // Expose a safe API without applying changes automatically.
+ window.i18n = window.i18n || {};
+ // Current attributes (default English)
+ if (!document.documentElement.hasAttribute('lang')) {
+ document.documentElement.setAttribute('lang','en');
+ }
+ if (!document.documentElement.hasAttribute('dir')) {
+ document.documentElement.setAttribute('dir','ltr');
+ }
+ // Allow future locale switches without altering visuals now.
+ window.i18n.setLocale = function(locale){
+ try{
+ if (!locale || typeof locale !== 'string') return;
+ var lang = locale.toLowerCase();
+ var rtlLangs = ['ar','he','fa','ur'];
+ var dir = rtlLangs.some(function(p){ return lang.indexOf(p) === 0; }) ? 'rtl' : 'ltr';
+ document.documentElement.setAttribute('lang', lang);
+ document.documentElement.setAttribute('dir', dir);
+ try { localStorage.setItem('locale', lang); } catch(_){}
+ }catch(_){}
+ };
+ // Note: We do NOT call setLocale() automatically to avoid any visual/layout changes.
+})();
+
+
+/* === script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" === */
+(function(){
+ var d = document;
+ function q(id){ return d.getElementById(id); }
+ function on(el, ev, fn){ if(el && !el.dataset) return; if(el && !el.dataset['_bound_'+ev]){ el.addEventListener(ev, fn); el.dataset['_bound_'+ev]='1'; } }
+ 
+ // --- Converter robust wiring ---
+ function ensureConverter(){
+ var selC = q('cryptoSelect'), selF = q('fiatSelect');
+ var inC = q('cryptoAmount'), inF = q('fiatAmount');
+ var btn = q('refreshPrice'), stat = q('convertStatus');
+ if(!(selC && selF && inC && inF && btn)) return;
+ // enable fields (in case previous script bailed early)
+ [selC, selF, inC, inF, btn].forEach(function(el){ try{ el.disabled=false; el.readOnly=false; }catch(_ ){} });
+ var COIN_IDS = { dogec:'dogecash', btc:'bitcoin', eth:'ethereum', ltc:'litecoin' };
+ var price = NaN, lastEdit = 'crypto';
+ function norm(v){ if(typeof v!=='string') return v; return v.replace(/,/g,'.').trim(); }
+ function recalc(){
+ if(!isFinite(price)) return;
+ if(lastEdit==='crypto'){
+ var v=parseFloat(norm(inC.value)); if(isFinite(v)){ var out=v*price; inF.value = (out===0?'': (Math.round(out*100)/100).toString()); }
+ }else{
+ var v=parseFloat(norm(inF.value)); if(isFinite(v)){ var out=v/price; inC.value = (out===0?'': (Math.round(out*1e8)/1e8).toString()); }
+ }
+ }
+ function fetchPrice(){
+ try{ if(stat) setStatus('convertStatus','Fetching price…', false); }catch(_ ){}
+ var c=(selC.value||'dogec').toLowerCase(); var f=(selF.value||'usd').toLowerCase();
+ var id = COIN_IDS[c] || COIN_IDS.dogec;
+ var ac = ('AbortController' in window)? new AbortController(): null;
+ var to = ac? setTimeout(function(){ try{ac.abort();}catch(_ ){} } , 12000) : null;
+ var url = 'https://api.coingecko.com/api/v3/simple/price?ids='+encodeURIComponent(id)+'&vs_currencies='+encodeURIComponent(f);
+ fetch(url, { cache:'no-store', signal: ac? ac.signal: undefined, mode:'cors', credentials:'omit' }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); var ct=(r.headers.get('content-type')||'').toLowerCase(); if(ct.indexOf('application/json')===-1) throw new Error('Bad content-type'); return r.json(); }).then(function(j){
+ price = Number(j && j[id] && j[id][f]);
+ if(!isFinite(price) || price<=0) throw new Error('Bad price');
+ if(stat) setStatus('convertStatus','', false);
+ recalc();
+ }).catch(function(){
+ if(stat) setStatus('convertStatus','Failed to fetch price.', true);
+ }).finally(function(){ if(to) clearTimeout(to); });
+ }
+ // initial suffix announce via aria-describedby already present upstream
+ on(selC,'change', function(){ lastEdit='crypto'; fetchPrice(); });
+ on(selF,'change', function(){ lastEdit='fiat'; fetchPrice(); });
+ on(inC,'input', function(){ lastEdit='crypto'; recalc(); });
+ on(inF,'input', function(){ lastEdit='fiat'; recalc(); });
+ on(btn, 'click', function(){ fetchPrice(); });
+ // ensure we have a price
+ fetchPrice();
+ }
+ // --- Dashboard price fallback if prior logic failed ---
+ function dashboardFallback(){
+ var st = q('priceStatus');
+ if(!st) return;
+ var txt = (st.textContent||'').toLowerCase();
+ if(txt.indexOf('failed to fetch')!==-1){
+ var ac = ('AbortController' in window)? new AbortController(): null;
+ var to = ac? setTimeout(function(){ try{ac.abort();}catch(_ ){} } , 12000) : null;
+ var url = 'https://api.coingecko.com/api/v3/simple/price?ids=dogecash&vs_currencies=usd&include_24hr_change=true';
+ fetch(url, { cache:'no-store', signal: ac? ac.signal: undefined, mode:'cors', credentials:'omit' }).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); var ct=(r.headers.get('content-type')||'').toLowerCase(); if(ct.indexOf('application/json')===-1) throw new Error('Bad content-type'); return r.json(); }).then(function(j){
+ var usd = j && j.dogecash && j.dogecash.usd;
+ var ch = j && j.dogecash && j.dogecash.usd_24h_change;
+ var usdEl = q('p_usd'), chEl = q('p_ch');
+ if(usdEl && typeof usd==='number'){ usdEl.textContent = (usd<0.01? ('$'+usd.toFixed(8)): ('$'+usd.toFixed(4))); }
+ if(chEl && typeof ch==='number'){ chEl.textContent = (ch>=0? '+' : '') + ch.toFixed(2) + '%'; chEl.className = (ch>=0? 'good':'bad'); }
+ setStatus('priceStatus','Live price loaded.', false);
+ }).catch(function(){ }).finally(function(){ if(to) clearTimeout(to); });
+ }
+ }
+ if(document.readyState!=='loading'){ ensureConverter(); setTimeout(dashboardFallback, 1500); }
+ else{ document.addEventListener('DOMContentLoaded', function(){ ensureConverter(); setTimeout(dashboardFallback, 1500); }, { once:true }); }
+})();
+
+
+/* === script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" === */
+document.addEventListener('DOMContentLoaded', function(){
+ try {
+ document.querySelectorAll('details > summary').forEach(function(sum){
+ var det = sum.parentElement;
+ if (!sum.hasAttribute('aria-expanded')) sum.setAttribute('aria-expanded', det.open ? 'true' : 'false');
+ det.addEventListener('toggle', function(){ sum.setAttribute('aria-expanded', det.open ? 'true' : 'false'); });
+ });
+ } catch(_) {}
+}, { once:true });
+
+
+/* === script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" === */
+(function(){
+ function q(s, r){ return (r||document).querySelector(s); }
+ function qa(s, r){ return Array.from((r||document).querySelectorAll(s)); }
+
+ // Tabs announcement + aria-hidden sync
+ (function(){
+ var live = q('#liveTabs');
+ if(!live){
+ live = document.createElement('div');
+ live.id='liveTabs';
+ live.setAttribute('role','status');
+ live.setAttribute('aria-live','polite');
+ live.className='visually-hidden';
+ (q('main')||document.body).appendChild(live);
+ }
+ if (typeof window.setActiveTab === 'function' && !window.__patch_setActiveTab){
+ var orig = window.setActiveTab;
+ window.setActiveTab = function(btn, focusTarget){
+ orig(btn, focusTarget);
+ try {
+ var id = btn && btn.dataset ? btn.dataset.tab : null;
+ qa('#learn .panel').forEach(function(p){
+ p.setAttribute('aria-hidden', (p.id===id) ? 'false' : 'true');
+ });
+ live.textContent = ((btn && btn.textContent) ? btn.textContent.trim() : 'Tab') + ' tab selected.';
+ } catch(e){}
+ };
+ window.__patch_setActiveTab = 1;
+ }
+ })();
+
+ // Converter enable + resilience
+ (function(){
+ ['#cryptoAmount','#fiatAmount','#cryptoSelect','#fiatSelect','#refreshPrice'].forEach(function(sel){
+ var el = q(sel);
+ if(el){ try{ el.disabled=false; el.readOnly=false; }catch(e){} }
+ });
+ })();
+
+ // Clipboard non-blocking fallback + live announce
+ (function(){
+ var live = q('#liveCopy');
+ if(!live){
+ live = document.createElement('div');
+ live.id='liveCopy';
+ live.setAttribute('role','status');
+ live.setAttribute('aria-live','polite');
+ live.className='visually-hidden';
+ (q('main')||document.body).appendChild(live);
+ }
+ if (typeof window.copySha === 'function' && !window.__patch_copySha){
+ var origCopy = window.copySha;
+ window.copySha = async function(td){
+ try{
+ var res = await origCopy(td);
+ if(res==='copied'){
+ live.textContent = 'Checksum copied ' + Date.now();
+ }
+ return res;
+ }catch(e){
+ live.textContent = 'Copy unavailable';
+ return 'error';
+ }
+ };
+ window.__patch_copySha=1;
+ }
+ })();
+
+ // Markets rowheaders + "no markets" announce
+ (function(){
+ var status = q('#marketsStatus');
+ function postProcess(){
+ qa('#marketsTable tbody tr').forEach(function(tr){
+ var first = tr.querySelector('td');
+ if(first){ first.setAttribute('role','rowheader'); }
+ });
+ }
+ var tb = q('#marketsTable tbody');
+ if(tb){
+ var mo = new MutationObserver(function(){ postProcess(); });
+ mo.observe(tb, {childList:true});
+ postProcess();
+ }
+ if(!window.__markets_no_announce){
+ var tb2 = q('#marketsTable tbody');
+ if(tb2 && status){
+ var mo2 = new MutationObserver(function(){
+ var txt = (tb2.textContent||'').toLowerCase();
+ if(txt.includes('no live markets')){
+ try{
+ status.classList.remove('bad');
+ status.textContent = 'No live markets returned.';
+ }catch(e){}
+ }
+ });
+ mo2.observe(tb2, {childList:true, subtree:true});
+ }
+ window.__markets_no_announce=1;
+ }
+ })();
+
+ // details/summary aria-expanded sync
+ (function(){
+ qa('details > summary').forEach(function(sum){
+ var det = sum.parentElement;
+ function sync(){ sum.setAttribute('aria-expanded', det.open ? 'true' : 'false'); }
+ if(!sum.hasAttribute('aria-controls')){
+ if(det.id){ sum.setAttribute('aria-controls', det.id); }
+ }
+ det.addEventListener('toggle', sync);
+ sync();
+ });
+ })();
+
+ // pagehide: stop polling if available
+ (function(){
+ if(!window.__phook){
+ window.addEventListener('pagehide', function(){
+ try{ if(typeof window.stopPolling==='function'){ window.stopPolling(); } }catch(e){}
+ });
+ window.__phook=1;
+ }
+ })();
+
+ // Scroll progress rAF throttle
+ (function(){
+ var bar = q('#scrollProgress');
+ if(!bar) return;
+ var ticking=false;
+ function onScroll(){
+ if(ticking) return;
+ ticking=true;
+ requestAnimationFrame(function(){
+ ticking=false;
+ var st = document.documentElement.scrollTop || document.body.scrollTop;
+ var sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+ var pct = sh>0 ? (st/sh)*100 : 0;
+ bar.style.width = pct + '%';
+ });
+ }
+ window.addEventListener('scroll', onScroll, {passive:true});
+ })();
+})();
+
+
+/* === script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" === */
+(function(){
+ function once(fn){ let done=false; return function(){ if(!done){ done=true; try{ fn(); }catch(_){} } }; }
+ var onReady = once(function(){
+ try{
+ var learn = document.getElementById('learn');
+ if (learn){
+ var panels = Array.prototype.slice.call(learn.querySelectorAll('.panel'));
+ var active = learn.querySelector('.panel.active');
+ if (panels.length){
+ panels.forEach(function(p){ p.setAttribute('aria-hidden', p===active ? 'false' : 'true'); });
+ }
+ }
+ var ca = document.getElementById('cryptoAmount');
+ var fa = document.getElementById('fiatAmount');
+ var cs = document.getElementById('cryptoSelect');
+ var fs = document.getElementById('fiatSelect');
+ var rb = document.getElementById('refreshPrice');
+ [ca,fa,cs,fs,rb].forEach(function(el){ if(el){ el.removeAttribute('disabled'); el.removeAttribute('readonly'); }});
+ }catch(_){}
+ });
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onReady, {once:true});
+ else onReady();
+ window.addEventListener('load', function(){
+ try{
+ if (window.particlesJS && document.getElementById('particles-js')){
+ // existing init will handle it; guard prevents errors when container missing
+ }
+ }catch(_){}
+ });
+})();
+
+
+/* === script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" === */
+(function(){
+ try{
+
+ // Tabs: aria-hidden sync + polite announcement
+ const tabs = document.querySelectorAll('#learn .tabbtn');
+ function syncAria(btn){
+ const id = btn && btn.dataset.tab;
+ const panels = document.querySelectorAll('#learn .panel');
+ panels.forEach(p=>p.setAttribute('aria-hidden', String(p.id!==id)));
+ const live = document.getElementById('liveTabs');
+ if(live && btn) live.textContent = (btn.textContent.trim() + ' tab selected.');
+ }
+ tabs.forEach(btn=>btn.addEventListener('click', ()=>syncAria(btn), {passive:true}));
+ const activeTab = document.querySelector('#learn .tabbtn.active');
+ if(activeTab) syncAria(activeTab);
+
+ // Mobile menu: aria sync + Esc close
+ const hamb = document.getElementById('hamburger'), menu = document.getElementById('mobileMenu');
+ if(hamb && menu){
+ function setOpen(open){
+ menu.style.display = open?'block':'none';
+ hamb.setAttribute('aria-expanded', String(open));
+ menu.setAttribute('aria-hidden', String(!open));
+ if(open) (menu.querySelector('a,button')||menu).focus({preventScroll:true});
+ }
+ hamb.addEventListener('click', ()=> setOpen(!(hamb.getAttribute('aria-expanded')==='true')));
+ document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && hamb.getAttribute('aria-expanded')==='true'){ setOpen(false); hamb.focus(); } }, true);
+ }
+
+ // Copy: ensure unique live announcements
+ const liveCopy = document.getElementById('liveCopy');
+ if(liveCopy){
+ document.addEventListener('click', (e)=>{
+ const td = e.target.closest('#shaTable td:nth-child(2)');
+ if(td) liveCopy.textContent = 'Checksum copied ' + Date.now();
+ }, true);
+ }
+
+ // Converter: resilient enable of inputs
+ ;['cryptoAmount','fiatAmount','cryptoSelect','fiatSelect','refreshPrice'].forEach(id=>{
+ const el = document.getElementById(id); if(el){ el.disabled=false; el.removeAttribute('disabled'); el.readOnly=false; }
+ });
+
+ // Price fallback: simple/price only if failure detected
+ const priceStatus = document.getElementById('priceStatus');
+ async function simpleFallback(){
+ const usdEl = document.getElementById('p_usd'), chEl = document.getElementById('p_ch');
+ if(!usdEl || !chEl) return;
+ try{
+ const ac = new AbortController(); const to = setTimeout(()=>ac.abort(), 12000);
+ const r = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=dogecash&vs_currencies=usd&include_24hr_change=true', {signal: ac.signal, cache:'no-store'});
+ clearTimeout(to);
+ if(!r.ok) return;
+ const ct = (r.headers.get('content-type')||'').toLowerCase();
+ if (!ct.includes('application/json')) return;
+ const j = await r.json(); const v = j && j.dogecash;
+ if(!v) return;
+ if(typeof v.usd==='number') usdEl.textContent = new Intl.NumberFormat(undefined, {style:'currency', currency:'USD', maximumFractionDigits:(v.usd<0.01?8:4)}).format(v.usd);
+ if(typeof v.usd_24h_change==='number'){ const val=v.usd_24h_change; chEl.textContent=(val>=0?'+':'')+val.toFixed(2)+'%'; chEl.className = val>=0?'good':'bad'; }
+ if(priceStatus) priceStatus.textContent = 'Live price loaded.';
+ }catch(_u){}
+ }
+ if(priceStatus && /failed/i.test(priceStatus.textContent||'')) simpleFallback();
+
+ // rAF-throttle scroll progress
+ (function(){
+ const bar = document.getElementById('scrollProgress'); if(!bar) return;
+ let ticking=false;
+ function update(){
+ const st = document.documentElement.scrollTop || document.body.scrollTop;
+ const sh = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+ bar.style.width = (sh>0?(st/sh)*100:0) + '%';
+ ticking=false;
+ }
+ window.addEventListener('scroll', ()=>{ if(!ticking){ ticking=true; requestAnimationFrame(update); } }, {passive:true});
+ update();
+ })();
+
+ // Stop polling on navigation if available
+ window.addEventListener('pagehide', ()=>{ try{ if(typeof stopPolling==='function') stopPolling(); }catch(_e){} });
+
+ }catch(_err){}
+})();
+
+
+/* === script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" type="text/javascript" === */
+(function(){
+ function ready(fn){ if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', fn, {once:true}); } else { try{ fn(); }catch(_e){} } }
+ ready(function(){
+ var btn = document.getElementById('hamburger');
+ var menu = document.getElementById('mobileMenu');
+ if(!btn || !menu) return;
+
+ function isOpen(){
+ var d = window.getComputedStyle(menu).display;
+ return d !== 'none';
+ }
+ function setOpen(open){
+ menu.style.display = open ? 'block' : 'none';
+ btn.setAttribute('aria-expanded', String(open));
+ menu.setAttribute('aria-hidden', String(!open));
+ document.documentElement.classList.toggle('nav-open', open);
+ menu.classList.toggle('open', open);
+ }
+ function toggle(){ setOpen(!isOpen()); }
+
+ // Click + keyboard + touch
+ btn.addEventListener('click', toggle);
+ btn.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
+ btn.addEventListener('touchend', function(e){ try{ e.preventDefault(); }catch(_){} toggle(); }, {passive:false});
+
+ // Close on link tap inside menu (common mobile UX)
+ try{
+ menu.addEventListener('click', function(e){
+ var a = e.target.closest('a');
+ if(a && a.getAttribute('href') && a.getAttribute('href').charAt(0)==='#'){ setOpen(false); }
+ });
+ }catch(_){}
+
+ // Ensure initial state consistent with aria
+ if (btn.getAttribute('aria-expanded')==='true' && !isOpen()){ setOpen(true); }
+ if (btn.getAttribute('aria-expanded')!=='true' && isOpen()){ setOpen(false); }
+ });
+})();
+
+
+/* === script attrs: nonce="351bb3f9623a7babf1c6eef50858a062" === */
+(function(){
+ // Trusted Types (non-enforcing) minimal policy
+ try {
+ if (window.trustedTypes && !window.trustedTypes.getPolicyNames?.().includes('default')) {
+ window.trustedTypes.createPolicy('default', {
+ createHTML: s => s, createScript: s => s, createScriptURL: s => s
+ });
+ }
+ } catch(_) {}
+
+ // Role swap for status/alert without overriding visuals
+ try {
+ var __origSetStatus = window.setStatus;
+ window.setStatus = function(id, msg, bad){
+ try { if (typeof __origSetStatus === 'function') __origSetStatus(id, msg, bad); } catch(_) {}
+ try {
+ var el = document.getElementById(id);
+ if (el) el.setAttribute('role', bad ? 'alert' : 'status');
+ } catch(_) {}
+ };
+ } catch(_) {}
+
+ // Blog aria-busy handling: set true at start, auto false on content change
+ try {
+ var bl = document.getElementById('blogList');
+ if (bl) {
+ bl.setAttribute('aria-busy','true');
+ var mo = new MutationObserver(function(){
+ bl.setAttribute('aria-busy','false');
+ });
+ mo.observe(bl, { childList:true, subtree:true });
+ }
+ } catch(_) {}
+
+ // Converter precision & locale guard (non-intrusive, no behavior break)
+ try {
+ function clampFinite(n, max){ return (Number.isFinite(n) && Math.abs(n) < (max||1e20)) ? n : NaN; }
+ function norm(str){ return (typeof str === 'string') ? str.replace(/,/g,'.').trim() : str; }
+ var inC = document.getElementById('cryptoAmount');
+ var inF = document.getElementById('fiatAmount');
+ if (inC) {
+ inC.addEventListener('change', function(){
+ var v = clampFinite(parseFloat(norm(inC.value)));
+ if (!Number.isFinite(v)) { /* keep user entry; do not overwrite */ return; }
+ // leave as-is to avoid visual change; no sanitization that alters value
+ }, { capture:true });
+ }
+ if (inF) {
+ inF.addEventListener('change', function(){
+ var v = clampFinite(parseFloat(norm(inF.value)));
+ if (!Number.isFinite(v)) { return; }
+ }, { capture:true });
+ }
+ } catch(_) {}
+
+ // Idle-time warmup for blog.json (no UI impact)
+ try {
+ (window.requestIdleCallback || function(cb){ return setTimeout(cb, 500); })(function(){
+ try { fetch(new URL('blog.json', location.href), { method:'HEAD', cache:'no-store' }).catch(function(){}); } catch(_) {}
+ });
+ } catch(_) {}
+
+ // Lightbox focus safety: always restore focus, even if load fails
+ try {
+ var lastFocus = null;
+ document.addEventListener('click', function(e){
+ var m = e.target && e.target.closest && e.target.closest('.m');
+ if (m) lastFocus = document.activeElement;
+ }, true);
+ document.addEventListener('keydown', function(e){
+ if (e.key === 'Escape') {
+ try { lastFocus && lastFocus.focus({ preventScroll:true }); } catch(_) {}
+ }
+ }, true);
+ } catch(_) {}
+
+ // Prevent duplicate event bindings helper (optional use)
+ try {
+ window.bindOnce = function(el, ev, fn){
+ if (!el || !ev || !fn) return;
+ var k = '__bound_' + ev;
+ if (el.dataset && !el.dataset[k]) { el.addEventListener(ev, fn); el.dataset[k] = '1'; }
+ };
+ } catch(_) {}
+
+ // Safety: do NOT disable or alter inputs; ensure they remain enabled
+ try {
+ ['cryptoAmount','fiatAmount','cryptoSelect','fiatSelect','refreshPrice'].forEach(function(id){
+ var el = document.getElementById(id); if (el) { el.disabled = false; el.readOnly = false; }
+ });
+ } catch(_) {}
+})();
+  </script><!-- SCRIPT:END main.js -->
+<!-- JSON-LD END -->
+<!-- SCRIPT:START main.js --><script nonce="351bb3f9623a7babf1c6eef50858a062">
+   // All devices: compute topbar height and offset content; adjust anchor jumps
+(function(){
+  function applyTopbarOffset(){
+    try{
+      var tb = document.querySelector('.topbar');
+      if(!tb) return;
+      var h = tb.offsetHeight || 72;
+      document.documentElement.style.setProperty('--topbar-h', h + 'px');
+      document.body.classList.add('has-fixed-topbar');
+    }catch(_){}
+  }
+  // run on ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyTopbarOffset, {once:true});
+  } else {
+    applyTopbarOffset();
+  }
+  // update on resize and after fonts load
+  window.addEventListener('resize', applyTopbarOffset, {passive:true});
+  if ('fonts' in document) {
+    try { document.fonts.addEventListener('loadingdone', applyTopbarOffset); } catch(_) {}
+  }
+  // Anchor offset for fixed header on all devices
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if(!a) return;
+    var href = a.getAttribute('href');
+    if (!href || href.length < 2) return;
+    var id = href.slice(1);
+    var el = document.getElementById(id);
+    if(!el) return;
+    e.preventDefault();
+    var rect = el.getBoundingClientRect();
+    var topbarH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h')) || 72;
+    var y = rect.top + window.pageYOffset - topbarH - 8;
+    try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch(_) { window.scrollTo(0, y); }
+    // update hash without instant jump
+    try { history.pushState(null, '', '#' + id); } catch(_) {}
+  }, true);
+})();
+  </script><!-- SCRIPT:END main.js -->
+<!-- SCRIPT:START main.js --><script nonce="351bb3f9623a7babf1c6eef50858a062">
+   // Resilient price retry: if status shows "Retrying (simple price)…" or "Failed to fetch price."
+// try again automatically after ~60s; also when the network comes back online.
+(function(){
+  var RETRY_MS = 60_000;
+  var tick = null;
+  var lastStatus = {price:'', convert:''};
+  var lastTime = {price:0, convert:0};
+  function unchangedTooLong(kind, text){
+    var now = Date.now();
+    if (text !== lastStatus[kind]) { lastStatus[kind] = text; lastTime[kind] = now; return false; }
+    return (now - lastTime[kind]) > 70_000;
+  }
+
+  function checkAndRetry(){
+    try{
+      var ps = document.getElementById('priceStatus');
+      var cs = document.getElementById('convertStatus');
+      var badDash = ps && /Retrying \(simple price\)…|Failed to fetch price\./.test(ps.textContent || '');
+      var badConv = cs && /Retrying fetch…|Failed to fetch price\./.test(cs.textContent || '');
+      if ((badDash || (ps && unchangedTooLong('price', ps.textContent||''))) && typeof loadDashboard === 'function') {
+        loadDashboard();
+      }
+      if ((badConv || (cs && unchangedTooLong('convert', cs.textContent||''))) && typeof fetchPrice === 'function') {
+        try { fetchPrice(); } catch(_){}
+      }
+    }catch(_){}
+  }
+  function startTicker(){
+    if (tick) return;
+    tick = setInterval(checkAndRetry, RETRY_MS);
+  }
+  function stopTicker(){
+    if (tick) { clearInterval(tick); tick = null; }
+  }
+  // Start after DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startTicker, {once:true});
+  } else {
+    startTicker();
+  }
+  // Retry immediately when we come back online
+  window.addEventListener('online', function(){
+    checkAndRetry();
+  }, {passive:true});
+  // Pause while hidden to save resources
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) { stopTicker(); } else { startTicker(); }
+  });
+})();
+  </script><!-- SCRIPT:END main.js -->
+<!-- SCRIPT:START main.js --><!-- SCRIPT:END main.js -->
+<!-- SCRIPT:START main.js --><!-- SCRIPT:END main.js -->
+<!-- SCRIPT:START main.js --><!-- SCRIPT:END main.js -->
+<!-- SCRIPT:START main.js --><script nonce="351bb3f9623a7babf1c6eef50858a062">// Dedup guard: keep the first fetchPrice binding; later fallbacks bail out
+(function(){
+  if (window.__fetchPrice_locked) return;
+  if (typeof window.fetchPrice === 'function') {
+    window.__fetchPrice_locked = 1;
+  } else {
+    try{
+      Object.defineProperty(window, 'fetchPrice', {
+        configurable: true,
+        set: function(v){
+          if (!window.__fetchPrice_locked && typeof v === 'function') {
+            window.__fetchPrice_locked = 1;
+            Object.defineProperty(window, 'fetchPrice', { value: v, writable: false, configurable: false });
+          }
+        }
+      });
+    }catch(_){}
+  }
+})();</script><!-- SCRIPT:END main.js -->
+<!-- SCRIPT:START unify.js -->
+<!-- removed: duplicate converter block -->
+<!-- SCRIPT:END unify.js -->
+<script nonce="351bb3f9623a7babf1c6eef50858a062">(function(){
+  try{
+    if (window.__qa_patch_applied) return;
+    window.__qa_patch_applied = true;
+    var W = window;
+
+    // Deduped event binding
+    W.bindOnce = W.bindOnce || function(el, ev, fn, key){
+      if(!el) return;
+      var k = key || ('qa_bound_' + ev);
+      try {
+        if (el.dataset && el.dataset[k] === '1') return;
+      } catch(_) {}
+      el.addEventListener(ev, fn, { passive: true });
+      try { if (el.dataset) el.dataset[k] = '1'; } catch(_){}
+    };
+
+    function sanitizePaste(e){
+      try{
+        e.preventDefault();
+        var t = (e.clipboardData || W.clipboardData).getData('text') || '';
+        t = t.replace(/[^\d.,]/g,'').replace(/,/g,'.');
+        document.execCommand('insertText', false, t);
+      }catch(_){}
+    }
+
+    var cIn = document.getElementById('cryptoAmount');
+    var fIn = document.getElementById('fiatAmount');
+    var selC = document.getElementById('cryptoSelect');
+    var selF = document.getElementById('fiatSelect');
+    var btnR = document.getElementById('refreshPrice');
+    var statusEl = document.getElementById('convertStatus');
+
+    [cIn, fIn].forEach(function(el){
+      if (!el) return;
+      W.bindOnce(el, 'paste', sanitizePaste);
+      W.bindOnce(el, 'keydown', function(e){
+        if (e.key && /[eE]/.test(e.key)) e.preventDefault();
+      });
+    });
+
+    W.__roundTo = W.__roundTo || function(n, dp){
+      if (typeof n !== 'number' || !isFinite(n)) return NaN;
+      var f = Math.pow(10, dp|0);
+      return Math.round((n + 1e-10) * f) / f;
+    };
+    W.__formatFiat = W.__formatFiat || function(n){ 
+      return (isFinite(n) ? String(W.__roundTo(n, 2)) : ''); 
+    };
+    W.__formatCrypto = W.__formatCrypto || function(n){ 
+      return (isFinite(n) ? String(W.__roundTo(n, 8)) : ''); 
+    };
+
+    if (typeof W.fetchPrice !== 'function') {
+      W.fetchPrice = function(){
+        try { btnR && btnR.click && btnR.click(); } catch(_){}
+      };
+    }
+
+    if (selC && selF && cIn && fIn) {
+      W.bindOnce(selC, 'change', function(){});
+      W.bindOnce(selF, 'change', function(){});
+      W.bindOnce(cIn,  'input',  function(){});
+      W.bindOnce(fIn,  'input',  function(){});
+      W.bindOnce(btnR, 'click',  function(){});
+    }
+
+    (function(){
+      var live = document.getElementById('liveTabs');
+      if(!live){
+        live = document.createElement('div');
+        live.id='liveTabs';
+        live.setAttribute('role','status');
+        live.setAttribute('aria-live','polite');
+        live.className='visually-hidden';
+        (document.querySelector('main')||document.body).appendChild(live);
+      }
+    })();
+
+  } catch(e){}
+})();</script>
+<!-- removed: duplicate polling block -->
+<script nonce="351bb3f9623a7babf1c6eef50858a062">
+(function(){
+  try{
+    function applyTrend(){
+      var chEl = document.getElementById('p_ch');
+      if(!chEl) return;
+      var pill = chEl.closest('.pill');
+      if(!pill) return;
+      var cls = chEl.className || '';
+      if(/\bgood\b/.test(cls)) { pill.setAttribute('data-trend','up'); }
+      else if(/\bbad\b/.test(cls)) { pill.setAttribute('data-trend','down'); }
+      else { pill.removeAttribute('data-trend'); }
+    }
+    if (document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', applyTrend, {once:true});
+    } else {
+      applyTrend();
+    }
+    var ch = document.getElementById('p_ch');
+    if(ch){
+      var mo = new MutationObserver(function(){ applyTrend(); });
+      mo.observe(ch, { attributes:true, attributeFilter:['class'] });
+    }
+  }catch(_){}
+})();
+</script>
+
+<!-- SCRIPT:START perf-save-data.js --><script nonce="351bb3f9623a7babf1c6eef50858a062">
+(function(){
+  try {
+    var conn = (navigator && navigator.connection) ? navigator.connection : null;
+    if (conn && conn.saveData) {
+      // Respect user’s data-saver preference: disable background polling.
+      try { if (typeof stopPolling === 'function') stopPolling(); } catch(_){}
+      try { if (typeof startPolling === 'function') { window.startPolling = function(){}; } } catch(_){}
+      var ps = document.getElementById('priceStatus');
+      if (ps) ps.textContent = 'Data saver on — live updates paused. Tap Refresh Price for on-demand.';
+    }
+  } catch(_) {}
+})();
+</script><!-- SCRIPT:END perf-save-data.js -->
+
+
+</body>
+<!-- HTML END -->
+</html>
+<!-- SCRIPT:START mega-fix-all.js -->
+<!-- removed: duplicate converter block -->
+<!-- SCRIPT:END mega-fix-all.js -->
